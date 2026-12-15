@@ -83,9 +83,9 @@ export function ThemeToggle() {
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  // Past 500px the bottom floating pill appears, so the header CTA buttons
-  // hide (smooth width collapse) to give the header space; back at the top
-  // they return. Same threshold as the floating pill in Shell below.
+  // Past 500px the bottom floating pill appears, so ONLY header Book a Call
+  // hides (smooth width collapse); Order Now always stays. Back at the top
+  // Book a Call returns. Same threshold as the floating pill in Shell below.
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 500);
@@ -97,12 +97,14 @@ export function Header() {
       <header className={"hdr" + (scrolled ? " hdr-scrolled" : "")}>
         <a className="logo" href="/"><span className="logo-mark">JT</span><span>JayTee Creations<small>VIDEO EDITING STUDIO</small></span></a>
         <nav>{NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav>
-        <ThemeToggle />
-        <div className="hdr-cta" aria-hidden={scrolled}>
-          <a className="btn btn-ghost" href="/contact" tabIndex={scrolled ? -1 : 0}>Book a Call</a>
-          <a className="btn btn-amber hdr-order" href="/#order" tabIndex={scrolled ? -1 : 0}>Order Now</a>
+        <div className="hdr-actions">
+          <ThemeToggle />
+          <div className="hdr-book" aria-hidden={scrolled}>
+            <a className="btn btn-ghost" href="/contact" tabIndex={scrolled ? -1 : 0}>Book a Call</a>
+          </div>
+          <a className="btn btn-amber hdr-order" href="/#order">Order Now</a>
+          <button className="burger" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
         </div>
-        <button className="burger" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
       </header>
       {menuOpen && (
         <nav className="mobile-menu">

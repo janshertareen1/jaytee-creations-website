@@ -375,6 +375,7 @@ export default function Home() {
       <header className={"hdr" + (showFloat ? " hdr-scrolled" : "")}>
         <a className="logo" href="/"><span className="logo-mark">JT</span><span>JayTee Creations<small>VIDEO EDITING STUDIO</small></span></a>
         <nav>{navLinks.map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav>
+        <div className="hdr-actions">
         <button className="theme-btn" onClick={toggleTheme}
           aria-label={theme === "dark" ? "Switch to day mode" : "Switch to night mode"}
           aria-pressed={theme === "dark"}
@@ -382,11 +383,12 @@ export default function Home() {
           <span className="sun" aria-hidden="true">☀️</span>
           <span className="moon" aria-hidden="true">🌙</span>
         </button>
-        <div className="hdr-cta" aria-hidden={showFloat}>
+        <div className="hdr-book" aria-hidden={showFloat}>
           <a className="btn btn-ghost" href="/contact" tabIndex={showFloat ? -1 : 0}>Book a Call</a>
-          <a className="btn btn-amber hdr-order" href="#order" tabIndex={showFloat ? -1 : 0}>Order Now</a>
         </div>
+        <a className="btn btn-amber hdr-order" href="#order">Order Now</a>
         <button className="burger" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
+        </div>
       </header>
       {menuOpen && (
         <nav className="mobile-menu">
