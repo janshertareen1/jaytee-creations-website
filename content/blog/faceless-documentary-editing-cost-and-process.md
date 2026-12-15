@@ -2,13 +2,15 @@
 title: "Faceless Documentary Editing: What It Costs and How the Process Works"
 date: 2026-12-15
 description: "A plain-English breakdown of faceless documentary editing prices, what is included at each level, and the exact process from script to final cut."
-cover: ""
+cover: "https://i.ytimg.com/vi/PeejaCYeqSI/hqdefault.jpg"
 tags: "faceless documentary, YouTube automation, editing process"
 seoTitle: "Faceless Documentary Editing Cost & Process (2026 Guide) | JayTee Creations"
 seoDescription: "How much does faceless documentary editing cost? Package prices, what is included, delivery times and the step-by-step process from script to publish-ready video."
 draft: false
 ---
 Faceless documentary channels live or die on one number: watch time. The editing is what protects that number, so it is worth understanding what you are actually paying for before you hire anyone. This guide breaks down realistic prices and the process behind a finished video.
+
+![Documentary editing frame from a JayTee Creations project](https://i.ytimg.com/vi/HIAH8295Odg/hqdefault.jpg)
 
 ## What faceless documentary editing costs
 

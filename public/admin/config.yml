@@ -101,7 +101,7 @@ collections:
         name: "cover"
         widget: "image"
         required: false
-        hint: "Main picture for this post. Leave empty if you have none."
+        hint: "Main picture for this post — it shows big at the top of the post and on the blog list card. Use a wide picture (like a YouTube thumbnail). Leave empty if you have none."
       - label: "Topic words (optional)"
         name: "tags"
         widget: "string"

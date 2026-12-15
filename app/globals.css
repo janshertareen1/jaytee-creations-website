@@ -917,3 +917,61 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
 .panel .btn[disabled]{opacity:.65;cursor:wait}
 .invoice .btn{margin-top:14px;text-align:center}
 @media(max-width:560px){.client-fields{grid-template-columns:1fr}}
+
+/* ===== Blog upgrade Dec 16: covers, share, like + comments ===== */
+.blog-hero-img{aspect-ratio:16/8;object-fit:cover;border:2px solid var(--line);box-shadow:6px 6px 0 var(--shadow)}
+.blog-body .blog-img{aspect-ratio:16/9;object-fit:cover;border:2px solid var(--line-soft);margin:10px 0 4px}
+.blog-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.share-wrap{position:relative;flex:none;margin-top:2px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  font-family:var(--body);font-weight:800;font-size:.85rem;color:#231300;
+  background:var(--amber);border:2px solid #231300;border-radius:99px;padding:8px 16px;
+  box-shadow:3px 3px 0 var(--bp-deep);transition:transform .15s,box-shadow .15s}
+.share-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--bp-deep)}
+.share-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:215px;
+  display:grid;gap:2px;padding:8px;border-radius:14px;
+  background:var(--menu-bg);border:2px solid var(--line);box-shadow:0 16px 38px var(--shadow)}
+.share-menu button,.share-menu a{display:block;width:100%;text-align:left;cursor:pointer;
+  font-family:var(--body);font-weight:700;font-size:.92rem;color:var(--ink);
+  background:transparent;border:0;border-radius:9px;padding:10px 12px;text-decoration:none}
+.share-menu button:hover,.share-menu a:hover{background:var(--wash)}
+.engage{margin-top:38px;max-width:780px}
+.engage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.engage-title{font-size:1.35rem;line-height:1.2;margin:4px 0 2px}
+.engage-sub{color:var(--muted);font-size:.92rem;margin:2px 0 0}
+.like-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex:none;
+  font-family:var(--body);font-weight:900;font-size:1rem;color:var(--ink);
+  background:var(--btn-line-bg);border:2px solid var(--line);border-radius:99px;padding:10px 20px;
+  transition:transform .15s,background .15s,border-color .15s}
+.like-btn:hover{transform:translateY(-2px);border-color:var(--amber2)}
+.like-btn .like-heart{font-size:1.25rem;line-height:1;color:var(--amber2)}
+.like-btn.liked{background:var(--amber);color:#231300;border-color:#231300;box-shadow:3px 3px 0 var(--bp-deep)}
+.like-btn.liked .like-heart{color:#b3402a}
+.like-word{font-size:.85rem;font-weight:800}
+.comment-form{display:grid;gap:10px;margin-top:18px}
+.comment-name,.comment-text{width:100%;box-sizing:border-box;font-family:var(--body);font-size:.98rem;
+  color:var(--ink);background:var(--card-soft);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.comment-text{resize:vertical;min-height:78px}
+.comment-name:focus,.comment-text:focus{outline:none;border-color:var(--amber2);box-shadow:0 0 0 3px var(--wash)}
+.comment-name::placeholder,.comment-text::placeholder{color:var(--muted)}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.comment-send{justify-self:start}
+.comment-send:disabled{opacity:.6;cursor:wait}
+.comment-error{color:var(--verdict);font-weight:700;font-size:.9rem;margin:0}
+.comment-ok{color:var(--fixed-color);font-weight:700;font-size:.9rem;margin:0}
+.comment-list{margin-top:24px;display:grid;gap:14px}
+.comment{display:flex;gap:12px;align-items:flex-start}
+.comment-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--head);font-size:1rem;color:#231300;
+  background:linear-gradient(140deg,var(--amber),var(--amber2));border:2px solid #231300}
+.comment-body{flex:1;min-width:0;background:var(--card-soft);border:1.5px solid var(--line-soft);
+  border-radius:14px;padding:10px 14px}
+.comment-meta{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.comment-meta span{color:var(--muted);font-size:.8rem}
+.comment-txt{margin:4px 0 0;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:720px){
+  .blog-top-row{gap:10px}
+  .share-btn{padding:7px 13px;font-size:.8rem}
+  .engage-head{flex-direction:column}
+  .comment-send{justify-self:stretch;text-align:center}
+}

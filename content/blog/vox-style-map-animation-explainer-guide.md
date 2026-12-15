@@ -2,13 +2,15 @@
 title: "Vox-Style Map Animation Explainers: A Practical Guide for Creators"
 date: 2026-12-15
 description: "How Vox and Johnny Harris style map explainers are built — animated borders, routes, charts and typography — and what to prepare before ordering one."
-cover: ""
+cover: "https://i.ytimg.com/vi/aEHIgbu252Q/hqdefault.jpg"
 tags: "Vox style, map animation, explainer video"
 seoTitle: "Vox-Style Map Animation Explainer Guide | JayTee Creations"
 seoDescription: "How Vox-style animated map explainers work: borders, routes, data labels, voiceover and pricing. A practical guide for creators and brands."
 draft: false
 ---
 Some stories only make sense on a map. A border dispute, a trade route, a city that changed hands five times — say it with words and viewers drift; show it moving on a map and they stay. That is the Vox and Johnny Harris explainer language, and this guide explains how it is built.
+
+![Map-style explainer frame from a JayTee Creations project](https://i.ytimg.com/vi/X23uZUc-fxs/hqdefault.jpg)
 
 ## The three moving parts
 
