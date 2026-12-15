@@ -82,7 +82,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="sec">
         <div className="sec-head rv"><span className="sec-no">03</span><h2 className="title3d sm">PACKAGES</h2>
-          <p>Straight rates. Bulk: 5+ videos −10%, 10+ videos −15% in the order builder.</p></div>
+          <p>Bulk: 5+ videos −10%, 10+ videos −15% in the order builder.</p></div>
         <div className="pkg-grid">
           {PKGS.map((p) => {
             const info = svc.packages[p];

@@ -155,9 +155,9 @@ export function Footer() {
         </div>
       </nav>
       <div className="foot-bar">
-        <span>© 2026 {brand.name} · {brand.person}</span>
+        <span>© 2026 {brand.name} · {brand.person}. All rights reserved.</span>
+        <span><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></span>
         <span>{brand.email}</span>
-        <span className="mono">REV 15 · DAY / NIGHT EDITION</span>
       </div>
     </footer>
   );

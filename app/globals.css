@@ -345,7 +345,7 @@ button{font-family:inherit;cursor:pointer}
 .testi{background:var(--paper);color:var(--paper-ink);border:2px solid var(--paper-ink);border-radius:6px;
   padding:22px;box-shadow:7px 7px 0 var(--shadow);position:relative}
 .testi:nth-child(2){rotate:-1.2deg}.testi:nth-child(3){rotate:1deg}
-.testi::before{content:"✎ MARGIN NOTE";position:absolute;top:-13px;left:16px;font-family:var(--mono);font-size:.62rem;
+.testi::before{content:"★ CLIENT NOTE";position:absolute;top:-13px;left:16px;font-family:var(--mono);font-size:.62rem;
   letter-spacing:.12em;background:var(--amber);border:2px solid #231300;padding:3px 9px}
 .stars{color:var(--amber2);letter-spacing:4px;margin-bottom:14px}
 .testi p{font-size:1.05rem;line-height:1.6;font-weight:600}

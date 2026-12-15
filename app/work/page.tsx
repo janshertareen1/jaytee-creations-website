@@ -16,7 +16,7 @@ export default function WorkPage() {
       <section className="page-hero">
         <p className="kicker">✚ Portfolio · {allProjects.length} projects</p>
         <h1 className="title3d page-title">SELECTED WORK</h1>
-        <p className="hero-sub">Real projects, real clients — documentaries, ads, shorts, motion graphics and AI films. Filter by category, click any sheet to watch.</p>
+        <p className="hero-sub">Real projects, real clients — documentaries, ads, shorts, motion graphics and AI films. Filter by category, click any project to watch.</p>
       </section>
       <section className="sec">
         <WorkGallery />

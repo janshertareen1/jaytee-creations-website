@@ -16,7 +16,7 @@ export default function FaqPage() {
       <section className="page-hero">
         <p className="kicker">✚ FAQ</p>
         <h1 className="title3d page-title">QUESTIONS,<br /><span className="amber">ANSWERED</span></h1>
-        <p className="hero-sub">The fine print, in plain English. Still unsure? <a className="inline-link" href="/contact">Ask directly →</a></p>
+        <p className="hero-sub">Still unsure? <a className="inline-link" href="/contact">Ask directly →</a></p>
       </section>
       <section className="sec">
         <FaqList items={expandedFaqs} />

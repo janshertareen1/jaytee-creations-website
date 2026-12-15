@@ -426,7 +426,6 @@ export default function Home() {
 
       {/* ===== HERO ===== */}
       <section className="hero" id="top" ref={heroRef}>
-        <div className="dim dim-top"><span>SECTION A–A · HERO ELEVATION · SCALE 1:1</span></div>
         <div className="hero-inner">
           <p className="kicker rv">✚ {brand.person} — {brand.role}</p>
           <h1 className="title3d rv" aria-label="I make shorts, docs, maps, ads and AI films people can't skip">
@@ -453,7 +452,6 @@ export default function Home() {
         <div className="chip-float cf3" data-depth="34">RETENTION +38%</div>
         <div className="chip-float cf4" data-depth="12">24–48H DELIVERY</div>
         <div className="stamp" data-depth="20">APPROVED<br />FOR EDIT</div>
-        <div className="dim dim-bot"><span>◄—————— 1440 ——————►</span></div>
       </section>
 
       <div className="marquee" aria-hidden="true"><div className="marquee-track">
@@ -462,7 +460,7 @@ export default function Home() {
 
       {/* ===== 01 EDIT BAY ===== */}
       <section className="sec sec-plain" id="suite" ref={wallRef}>
-        <div className="sec-head rv"><span className="sec-no">01</span><h2 className="title3d sm">THE EDIT BAY</h2><p>Front elevation of the suite where your video gets built. Move your mouse — the panels float at real depths.</p></div>
+        <div className="sec-head rv"><span className="sec-no">01</span><h2 className="title3d sm">THE EDIT BAY</h2></div>
         <div className="wall rv">
           <div className="monitor side" data-depth="10">
             <div className="mon-bar"><i /><i /><i /><span>PROJECT BIN</span></div>
@@ -495,7 +493,7 @@ export default function Home() {
 
       {/* ===== 02 SERVICES with packages ===== */}
       <section className="sec sec-tintpanel" id="services">
-        <div className="sec-head rv"><span className="sec-no">02</span><h2 className="title3d sm">SERVICES</h2><p>Seven services, three packages each — tap Basic, Standard or Premium to see duration, what's included and the price. Straight rates, same as Fiverr.</p></div>
+        <div className="sec-head rv"><span className="sec-no">02</span><h2 className="title3d sm">SERVICES</h2><p>Seven services, three packages each — tap Basic, Standard or Premium to see duration, what's included and the price.</p></div>
         <div className="svc-grid">
           {services.map((s, i) => {
             const sel = svcPkg[s.id];
@@ -604,7 +602,7 @@ export default function Home() {
 
       {/* ===== 05 TOOLS (compact conveyor) ===== */}
       <section className="sec sec-tools" id="tools">
-        <div className="sec-head rv"><span className="sec-no">05</span><h2 className="title3d sm">THE STACK</h2><p>Nine years in the main tools — plus the big AI tools now used on large projects. Hold and drag to explore.</p></div>
+        <div className="sec-head rv"><span className="sec-no">05</span><h2 className="title3d sm">THE STACK</h2><p>Nine years in the main tools — plus the big AI tools now used on large projects.</p></div>
         <div className="tools-box rv">
           <p className="mono-label">MAIN SOFTWARE — DAILY DRIVERS <span className="drag-hint">✋ hold &amp; drag</span></p>
           <DragLane items={MAIN_TOOLS} />
@@ -615,7 +613,7 @@ export default function Home() {
 
       {/* ===== 06 ORDER (two linked boxes) ===== */}
       <section className="sec" id="order">
-        <div className="sec-head rv"><span className="sec-no">06</span><h2 className="title3d sm">BUILD YOUR ORDER</h2><p>Pick your video, add your details, place the order — your invoice PDF is emailed to you. Pay the 50% advance to start.</p></div>
+        <div className="sec-head rv"><span className="sec-no">06</span><h2 className="title3d sm">BUILD YOUR ORDER</h2><p>Pick your video, add your details, place the order — clear pricing, no hidden charges. Download your invoice PDF instantly; we will contact you.</p></div>
         <div className="order-grid">
           <div className="panel rv">
             <p className="mono-label">1 · YOUR VIDEO</p>
@@ -716,7 +714,7 @@ export default function Home() {
 
       {/* ===== 07 CLIENT NOTES ===== */}
       <section className="sec" id="voices">
-        <div className="sec-head rv"><span className="sec-no">07</span><h2 className="title3d sm">CLIENT NOTES</h2><p>Margin notes from the people who shipped with JayTee.</p></div>
+        <div className="sec-head rv"><span className="sec-no">07</span><h2 className="title3d sm">CLIENT NOTES</h2></div>
         <div className="testi-grid">
           {testimonials.map((t, i) => (
             <blockquote className="testi rv" key={i}><div className="stars">★★★★★</div><p>“{t.quote}”</p><footer>— {t.role}</footer></blockquote>
@@ -726,7 +724,7 @@ export default function Home() {
 
       {/* ===== 08 FAQ ===== */}
       <section className="sec" id="faq">
-        <div className="sec-head rv"><span className="sec-no">08</span><h2 className="title3d sm">FAQ</h2><p>The fine print, in plain English.</p></div>
+        <div className="sec-head rv"><span className="sec-no">08</span><h2 className="title3d sm">FAQ</h2></div>
         <div className="faq-list rv">
           {faqs.map((f, i) => (
             <div className={"faq" + (openFaq === i ? " open" : "")} key={f.q}>
@@ -749,13 +747,13 @@ export default function Home() {
         </div>
         <nav className="foot-links" aria-label="Footer">
           <div><b>Services</b>{services.map((s) => <a key={s.id} href={`/services/${serviceSlugs[s.id]}`}>{s.name}</a>)}</div>
-          <div><b>Studio</b><a href="/work">Work</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+          <div><b>Studio</b><a href="/work">Work</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
           <div><b>Contact</b><a href={`mailto:${brand.email}`}>{brand.email}</a><a href="https://www.instagram.com/jaytee_creations1" target="_blank" rel="noreferrer">Instagram · @jaytee_creations1</a></div>
         </nav>
         <div className="foot-bar">
-          <span>© 2026 {brand.name} · {brand.person}</span>
+          <span>© 2026 {brand.name} · {brand.person}. All rights reserved.</span>
+          <span><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></span>
           <span>{brand.email}</span>
-          <span className="mono">REV 15 · DAY / NIGHT EDITION</span>
         </div>
       </footer>
 
