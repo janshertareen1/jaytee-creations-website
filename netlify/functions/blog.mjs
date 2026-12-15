@@ -1,6 +1,9 @@
 // JayTee Creations — blog likes + name-only comments (no login).
 // Storage: Netlify Blobs (auto-available on Netlify, no setup or keys).
-// One blob per post slug: { likes: number, comments: [{id,name,text,ts}] }
+// One blob per post slug: { likes, comments: [{id,name,text,ts,parentId?}] }
+// Replies are comments with parentId (one level only).
+// Admin actions (list-all, delete) need header x-admin-key matching
+// Netlify env COMMENTS_ADMIN_KEY (set by Jansher, never in code).
 //
 //   GET  /.netlify/functions/blog?slug=<slug>   -> { likes, comments }
 //   POST { action:"like", slug, delta: 1|-1 }   -> { likes }
@@ -45,6 +48,38 @@ export default async (req) => {
 
   let body;
   try { body = await req.json(); } catch { return json(400, { error: "Bad request." }); }
+
+  // ---- Admin-only actions ----
+  if (body.action === "list-all" || body.action === "delete") {
+    const expected = process.env.COMMENTS_ADMIN_KEY || "";
+    const given = req.headers.get("x-admin-key") || "";
+    if (!expected) return json(500, { error: "COMMENTS_ADMIN_KEY is not set in Netlify yet." });
+    if (!given || given.length !== expected.length ||
+        ![...given].every((ch, i) => ch === expected[i]))
+      return json(401, { error: "Wrong admin key." });
+    if (body.action === "list-all") {
+      const { blobs } = await store.list();
+      const posts = [];
+      for (const b of blobs) {
+        if (!SLUG_RE.test(b.key)) continue;
+        const d = await load(store, b.key);
+        posts.push({ slug: b.key, likes: d.likes, comments: d.comments });
+      }
+      posts.sort((a, b) => b.comments.length - a.comments.length);
+      return json(200, { posts });
+    }
+    // delete one comment/reply (deleting a parent also removes its replies)
+    const slug = String(body.slug || "");
+    if (!SLUG_RE.test(slug)) return json(400, { error: "Bad slug." });
+    const id = String(body.id || "");
+    const data = await load(store, slug);
+    const before = data.comments.length;
+    data.comments = data.comments.filter((c) => c.id !== id && c.parentId !== id);
+    if (data.comments.length === before) return json(404, { error: "Comment not found." });
+    await store.setJSON(slug, data);
+    return json(200, { deleted: before - data.comments.length });
+  }
+
   const slug = String(body.slug || "");
   if (!SLUG_RE.test(slug)) return json(400, { error: "Bad slug." });
 
@@ -71,9 +106,15 @@ export default async (req) => {
       (c) => c.name === name && c.text === text && now - c.ts < 10 * 60 * 1000);
     if (dupe) return json(400, { error: "You already posted that comment." });
 
+    const parentId = String(body.parentId || "");
+    if (parentId) {
+      const parent = data.comments.find((c) => c.id === parentId);
+      if (!parent || parent.parentId)
+        return json(400, { error: "That comment can no longer be replied to." });
+    }
     const comment = {
       id: `${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
-      name, text, ts: now,
+      name, text, ts: now, ...(parentId ? { parentId } : {}),
     };
     data.comments = [comment, ...data.comments].slice(0, 500);
     await store.setJSON(slug, data);

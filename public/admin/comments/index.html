@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>JayTee Creations — All Comments</title>
+<link rel="icon" href="/admin/logo.svg" />
+<style>
+  :root{--bg:#faf6ee;--panel:#fff;--line:#eadfc9;--line2:#dcc9a3;--text:#211c12;--muted:#6f6450;--amber:#f5a623;--amber-dark:#c97f0a;--soft:#fdf0d7;--red:#b3402a}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(245,166,35,.16),transparent 60%),var(--bg);
+    color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;padding:24px 16px 60px}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:1.7rem}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 8px 24px rgba(120,90,20,.07)}
+  label{font-weight:800;display:block;margin-bottom:8px}
+  input{width:100%;padding:12px 14px;font-size:1rem;border:1.5px solid var(--line2);border-radius:10px;background:#fffdf8;color:var(--text)}
+  input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,166,35,.28)}
+  .hint{color:#8a6d2f;background:var(--soft);border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;font-size:.9rem;margin-top:10px;line-height:1.55}
+  button{cursor:pointer;border-radius:10px;font-weight:800;font-family:inherit}
+  .primary{background:var(--amber);color:#171512;border:none;padding:12px 24px;font-size:1rem;margin-top:14px;box-shadow:0 8px 20px rgba(245,166,35,.35)}
+  .ghost{background:var(--soft);color:var(--amber-dark);border:1.5px solid var(--line2);padding:8px 16px}
+  .err{color:var(--red);font-weight:700;margin:12px 0 0}
+  .ok{color:#14713f;font-weight:700;margin:12px 0 0}
+  .post-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+  .post-head h2{margin:0;font-size:1.15rem;overflow-wrap:anywhere}
+  .post-head a{color:var(--amber-dark);font-weight:700}
+  .likes{color:var(--muted);font-weight:700}
+  .comment{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f3ead6}
+  .comment:last-child{border-bottom:none}
+  .comment.reply{margin-left:44px}
+  .avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(140deg,var(--amber),#e85d04);border:2px solid #231300;color:#231300}
+  .reply .avatar{width:30px;height:30px;font-size:.85rem}
+  .body{flex:1;min-width:0}
+  .meta{margin:0;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .meta span{color:#8a6b4d;font-size:.82rem}
+  .txt{margin:4px 0 0;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+  .del{flex:none;background:#fdeceb;color:var(--red);border:1.5px solid #f0c4bc;padding:7px 14px;font-size:.85rem;height:fit-content}
+  .del:hover{background:var(--red);color:#fff}
+  .empty{color:var(--muted);margin:8px 0 0}
+  .topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .topbar a{color:var(--amber-dark);font-weight:800}
+  @media(max-width:600px){.comment.reply{margin-left:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><h1>💬 All Comments</h1><p class="sub">Every blog comment &amp; reply, grouped by post. Delete anything you don't like.</p></div>
+    <a href="/admin/">← Back to Admin</a>
+  </div>
+
+  <div class="card" id="keyCard">
+    <label for="key">Your admin key</label>
+    <input id="key" type="password" placeholder="Type your secret key…" autocomplete="current-password" />
+    <p class="hint">This is the secret word you set in Netlify as <b>COMMENTS_ADMIN_KEY</b>. It is only kept in this browser tab (session) — never saved in the website.</p>
+    <button class="primary" id="loadBtn" type="button">Show comments</button>
+    <p class="err" id="keyErr" hidden></p>
+  </div>
+
+  <p class="ok" id="status" hidden></p>
+  <div id="list"></div>
+</div>
+
+<script>
+  var API = "/.netlify/functions/blog";
+  var listEl = document.getElementById("list");
+  var statusEl = document.getElementById("status");
+  var keyErr = document.getElementById("keyErr");
+
+  function key() { return sessionStorage.getItem("jt-comments-key") || ""; }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function when(ts) {
+    return new Date(ts).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  async function api(body) {
+    var r = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-key": key() },
+      body: JSON.stringify(body)
+    });
+    var d = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(d.error || ("Error " + r.status));
+    return d;
+  }
+
+  function commentRow(post, c, isReply) {
+    var row = el("div", "comment" + (isReply ? " reply" : ""));
+    row.appendChild(el("div", "avatar", (c.name.trim()[0] || "?").toUpperCase()));
+    var body = el("div", "body");
+    var meta = el("p", "meta");
+    meta.appendChild(el("b", null, c.name));
+    meta.appendChild(el("span", null, when(c.ts) + (isReply ? " · reply" : "")));
+    body.appendChild(meta);
+    body.appendChild(el("p", "txt", c.text));
+    row.appendChild(body);
+    var del = el("button", "del", "🗑 Delete");
+    del.type = "button";
+    del.onclick = async function () {
+      var msg = isReply ? "Delete this reply?" :
+        "Delete this comment? Its replies will also be deleted.";
+      if (!confirm(msg)) return;
+      del.disabled = true; del.textContent = "Deleting…";
+      try {
+        await api({ action: "delete", slug: post.slug, id: c.id });
+        statusEl.hidden = false; statusEl.textContent = "✓ Deleted.";
+        load();
+      } catch (e) {
+        del.disabled = false; del.textContent = "🗑 Delete";
+        alert(e.message);
+      }
+    };
+    row.appendChild(del);
+    return row;
+  }
+
+  function render(posts) {
+    listEl.innerHTML = "";
+    var total = posts.reduce(function (n, p) { return n + p.comments.length; }, 0);
+    statusEl.hidden = false;
+    statusEl.textContent = total === 0
+      ? "No comments yet on any post."
+      : total + " comment" + (total === 1 ? "" : "s") + " in total.";
+    posts.forEach(function (post) {
+      var card = el("div", "card");
+      var head = el("div", "post-head");
+      var h = el("h2");
+      var a = el("a", null, post.slug);
+      a.href = "/blog/" + post.slug + "/"; a.target = "_blank"; a.rel = "noopener";
+      h.appendChild(a); head.appendChild(h);
+      head.appendChild(el("span", "likes", "♥ " + post.likes + " · 💬 " + post.comments.length));
+      card.appendChild(head);
+      if (!post.comments.length) card.appendChild(el("p", "empty", "No comments on this post yet."));
+      var tops = post.comments.filter(function (c) { return !c.parentId; });
+      tops.forEach(function (c) {
+        card.appendChild(commentRow(post, c, false));
+        post.comments
+          .filter(function (r) { return r.parentId === c.id; })
+          .sort(function (a, b) { return a.ts - b.ts; })
+          .forEach(function (r) { card.appendChild(commentRow(post, r, true)); });
+      });
+      listEl.appendChild(card);
+    });
+  }
+
+  async function load() {
+    keyErr.hidden = true;
+    try {
+      var d = await api({ action: "list-all" });
+      render(d.posts || []);
+      document.getElementById("keyCard").style.display = "none";
+    } catch (e) {
+      keyErr.hidden = false;
+      keyErr.textContent = e.message +
+        (e.message.indexOf("COMMENTS_ADMIN_KEY") > -1
+          ? " — Netlify → Site configuration → Environment variables me ye variable add karo, phir redeploy karo."
+          : "");
+      document.getElementById("keyCard").style.display = "";
+    }
+  }
+
+  document.getElementById("loadBtn").onclick = function () {
+    var v = document.getElementById("key").value.trim();
+    if (!v) { keyErr.hidden = false; keyErr.textContent = "Please type your admin key first."; return; }
+    sessionStorage.setItem("jt-comments-key", v);
+    load();
+  };
+  document.getElementById("key").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("loadBtn").click();
+  });
+
+  if (key()) load();
+</script>
+</body>
+</html>

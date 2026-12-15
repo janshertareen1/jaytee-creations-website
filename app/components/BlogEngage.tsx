@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 
 const API = "/.netlify/functions/blog";
 
-type Comment = { id: string; name: string; text: string; ts: number };
+type Comment = { id: string; name: string; text: string; ts: number; parentId?: string };
 
 /* ---------- Share button (top side of the post) ---------- */
 export function ShareButton({ title, url }: { title: string; url: string }) {
@@ -85,6 +85,11 @@ export function LikeComments({ slug }: { slug: string }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [justPosted, setJustPosted] = useState(false);
+  const [replyTo, setReplyTo] = useState<string | null>(null);
+  const [replyName, setReplyName] = useState("");
+  const [replyText, setReplyText] = useState("");
+  const [replySending, setReplySending] = useState(false);
+  const [replyError, setReplyError] = useState("");
 
   useEffect(() => {
     try { setLiked(localStorage.getItem(`jt-like-${slug}`) === "1"); } catch { /* private mode */ }
@@ -142,6 +147,35 @@ export function LikeComments({ slug }: { slug: string }) {
   const when = (ts: number) =>
     new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
+  const submitReply = async (e: React.FormEvent, parentId: string) => {
+    e.preventDefault(); setReplyError("");
+    if (replyName.trim().length < 2) { setReplyError("Please write your name."); return; }
+    if (replyText.trim().length < 2) { setReplyError("Please write a reply first."); return; }
+    setReplySending(true);
+    try {
+      const r = await fetch(API, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "comment", slug, parentId,
+          name: replyName.trim(), text: replyText.trim(), website: trap }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "Could not post. Please try again.");
+      if (d.comment) setComments((c) => [d.comment, ...c]);
+      setReplyText(""); setReplyTo(null);
+    } catch (err) {
+      setReplyError(err instanceof Error ? err.message : "Could not post. Please try again.");
+    } finally { setReplySending(false); }
+  };
+
+  const topLevel = comments.filter((c) => !c.parentId);
+  const repliesOf = (id: string) =>
+    comments.filter((c) => c.parentId === id).sort((a, b) => a.ts - b.ts);
+  const openReply = (c: Comment) => {
+    setReplyTo(replyTo === c.id ? null : c.id);
+    setReplyError(""); setReplyText("");
+    if (!replyName && name) setReplyName(name);
+  };
+
   return (
     <section className="engage panel" aria-label="Likes and comments">
       <div className="engage-head">
@@ -175,7 +209,7 @@ export function LikeComments({ slug }: { slug: string }) {
 
       <div className="comment-list">
         <p className="mono-label">
-          {state === "loading" ? "LOADING COMMENTS…" : `COMMENTS (${comments.length})`}
+          {state === "loading" ? "LOADING COMMENTS…" : `💬 COMMENTS (${comments.length})`}
         </p>
         {state === "offline" && (
           <p className="engage-sub">Comments could not load right now — please refresh the page in a moment.</p>
@@ -183,14 +217,40 @@ export function LikeComments({ slug }: { slug: string }) {
         {state === "ready" && comments.length === 0 && (
           <p className="engage-sub">No comments yet — be the first to share your thoughts.</p>
         )}
-        {comments.map((c) => (
-          <article className="comment" key={c.id}>
-            <div className="comment-avatar" aria-hidden="true">{(c.name.trim()[0] || "?").toUpperCase()}</div>
-            <div className="comment-body">
-              <p className="comment-meta"><b>{c.name}</b><span>{when(c.ts)}</span></p>
-              <p className="comment-txt">{c.text}</p>
-            </div>
-          </article>
+        {topLevel.map((c) => (
+          <div className="comment-thread" key={c.id}>
+            <article className="comment">
+              <div className="comment-avatar" aria-hidden="true">{(c.name.trim()[0] || "?").toUpperCase()}</div>
+              <div className="comment-body">
+                <p className="comment-meta"><b>{c.name}</b><span>{when(c.ts)}</span></p>
+                <p className="comment-txt">{c.text}</p>
+                <button type="button" className="reply-btn" onClick={() => openReply(c)}>
+                  {replyTo === c.id ? "Cancel" : "↩ Reply"}
+                </button>
+              </div>
+            </article>
+            {repliesOf(c.id).map((r) => (
+              <article className="comment comment-reply" key={r.id}>
+                <div className="comment-avatar reply-avatar" aria-hidden="true">{(r.name.trim()[0] || "?").toUpperCase()}</div>
+                <div className="comment-body">
+                  <p className="comment-meta"><b>{r.name}</b><span>{when(r.ts)}</span></p>
+                  <p className="comment-txt">{r.text}</p>
+                </div>
+              </article>
+            ))}
+            {replyTo === c.id && (
+              <form className="reply-form" onSubmit={(e) => submitReply(e, c.id)}>
+                <input className="comment-name" type="text" placeholder="Your name" value={replyName}
+                  maxLength={40} autoComplete="name" onChange={(e) => setReplyName(e.target.value)} aria-label="Your name" />
+                <textarea className="comment-text" placeholder={`Reply to ${c.name}…`} value={replyText}
+                  maxLength={1000} rows={2} autoFocus onChange={(e) => setReplyText(e.target.value)} aria-label="Your reply" />
+                {replyError && <p className="comment-error" role="alert">{replyError}</p>}
+                <button type="submit" className="btn btn-amber comment-send" disabled={replySending}>
+                  {replySending ? "Posting…" : "Post reply"}
+                </button>
+              </form>
+            )}
+          </div>
         ))}
       </div>
     </section>

@@ -979,3 +979,15 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
   .engage-head{flex-direction:column}
   .comment-send{justify-self:stretch;text-align:center}
 }
+
+/* Comments list visibility + replies (pinned paper palette, both themes) */
+.engage .comment-list>.mono-label{color:#2a1c10;font-size:.95rem;font-weight:900;letter-spacing:.06em}
+.comment-thread{display:grid;gap:10px}
+.comment-reply{margin-left:52px}
+.reply-avatar{width:32px;height:32px;font-size:.85rem}
+.reply-btn{margin-top:8px;cursor:pointer;font-family:var(--body);font-weight:800;font-size:.82rem;
+  color:#8a5a00;background:#fdf0d7;border:1.5px solid rgba(122,84,40,.4);border-radius:99px;padding:5px 14px}
+.reply-btn:hover{background:var(--amber);color:#231300}
+.reply-form{display:grid;gap:10px;margin-left:52px;background:#fffaf0;border:1.5px dashed rgba(122,84,40,.45);
+  border-radius:14px;padding:14px}
+@media(max-width:720px){.comment-reply,.reply-form{margin-left:24px}}
