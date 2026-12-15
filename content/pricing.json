@@ -1,0 +1,370 @@
+{
+  "services": [
+    {
+      "id": "shorts",
+      "name": "Short-Form Video Editing",
+      "tag": "Reels · Shorts · TikTok",
+      "blurb": "Fast cuts, bold captions and hooks built for the first 3 seconds.",
+      "includes": [
+        "Hook-first edit",
+        "Animated captions",
+        "Sound design & SFX"
+      ],
+      "prices": {
+        "Basic": 15,
+        "Standard": 35,
+        "Premium": 60
+      },
+      "packages": {
+        "Basic": {
+          "duration": "1 video · up to 30s",
+          "delivery": "24 hours",
+          "revisions": "2 revisions",
+          "includes": [
+            "Hook-first edit",
+            "Bold captions",
+            "Clean cuts & pacing"
+          ]
+        },
+        "Standard": {
+          "duration": "1 video · up to 60s",
+          "delivery": "24–48 hours",
+          "revisions": "3 revisions",
+          "includes": [
+            "Animated word-by-word captions",
+            "Sound design & SFX",
+            "Zoom punch-ins"
+          ]
+        },
+        "Premium": {
+          "duration": "1 video · up to 90s",
+          "delivery": "48 hours · priority",
+          "revisions": "4 revisions",
+          "includes": [
+            "Motion graphics & overlays",
+            "Trending sound design",
+            "Hook variant included"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cashcow",
+      "name": "Faceless Cash Cow Videos",
+      "tag": "YouTube automation",
+      "blurb": "Complete faceless videos — visuals matched to narration, pacing built for watch time.",
+      "includes": [
+        "Narration-matched visuals",
+        "Retention pacing",
+        "Titles & overlays"
+      ],
+      "prices": {
+        "Basic": 15,
+        "Standard": 35,
+        "Premium": 60
+      },
+      "packages": {
+        "Basic": {
+          "duration": "Up to 3 minutes",
+          "delivery": "2 days",
+          "revisions": "2 revisions",
+          "includes": [
+            "Narration-matched visuals",
+            "Captions",
+            "Background music"
+          ]
+        },
+        "Standard": {
+          "duration": "Up to 5 minutes",
+          "delivery": "3 days",
+          "revisions": "3 revisions",
+          "includes": [
+            "Retention pacing",
+            "Titles & overlays",
+            "Sound design"
+          ]
+        },
+        "Premium": {
+          "duration": "Up to 10 minutes",
+          "delivery": "5 days",
+          "revisions": "4 revisions",
+          "includes": [
+            "Thumbnail included",
+            "Motion graphics",
+            "Chapter structure"
+          ]
+        }
+      }
+    },
+    {
+      "id": "documentary",
+      "name": "Documentary Editing",
+      "tag": "Magnates Media style",
+      "blurb": "Cinematic documentary edits with bold typography, maps and story-driven structure.",
+      "includes": [
+        "Cinematic structure",
+        "Motion graphics",
+        "Sound design"
+      ],
+      "prices": {
+        "Basic": 30,
+        "Standard": 90,
+        "Premium": 180
+      },
+      "packages": {
+        "Basic": {
+          "duration": "Up to 1 minute",
+          "delivery": "2 days",
+          "revisions": "2 revisions",
+          "includes": [
+            "Cinematic structure",
+            "Bold typography",
+            "Music & sound"
+          ]
+        },
+        "Standard": {
+          "duration": "Up to 6 minutes",
+          "delivery": "6 days",
+          "revisions": "3 revisions",
+          "includes": [
+            "Thumbnail included",
+            "Motion graphics & maps",
+            "Full sound design"
+          ]
+        },
+        "Premium": {
+          "duration": "Up to 12 minutes",
+          "delivery": "10 days",
+          "revisions": "3 revisions",
+          "includes": [
+            "Thumbnail included",
+            "Custom motion graphics",
+            "Chapter cards & titles"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vox",
+      "name": "Vox / Map Animation Explainer",
+      "tag": "Maps · Explainers",
+      "blurb": "Vox and Johnny Harris style explainers with animated maps, charts and clean typography.",
+      "includes": [
+        "Animated maps",
+        "Charts & labels",
+        "Explainer pacing"
+      ],
+      "prices": {
+        "Basic": 50,
+        "Standard": 120,
+        "Premium": 250
+      },
+      "packages": {
+        "Basic": {
+          "duration": "Up to 2 minutes",
+          "delivery": "3 days",
+          "revisions": "2 revisions",
+          "includes": [
+            "Animated map",
+            "AI voiceover",
+            "Captions"
+          ]
+        },
+        "Standard": {
+          "duration": "Up to 5 minutes",
+          "delivery": "5 days",
+          "revisions": "2 revisions",
+          "includes": [
+            "Maps + diagrams",
+            "AI voiceover",
+            "Captions & music"
+          ]
+        },
+        "Premium": {
+          "duration": "Up to 10 minutes",
+          "delivery": "7 days",
+          "revisions": "3 revisions",
+          "includes": [
+            "Custom motion graphics",
+            "Thumbnail included",
+            "Captions & music"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ads",
+      "name": "Ads & VSL",
+      "tag": "Sales videos",
+      "blurb": "Direct-response ads and VSLs that lead with the problem and land the offer.",
+      "includes": [
+        "Problem–offer structure",
+        "Pattern interrupts",
+        "CTA end card"
+      ],
+      "prices": {
+        "Basic": 50,
+        "Standard": 120,
+        "Premium": 250
+      },
+      "packages": {
+        "Basic": {
+          "duration": "Up to 60 seconds",
+          "delivery": "3 days",
+          "revisions": "2 revisions",
+          "includes": [
+            "Hook + offer + CTA",
+            "Captions",
+            "Brand end card"
+          ]
+        },
+        "Standard": {
+          "duration": "Up to 2 minutes",
+          "delivery": "5 days",
+          "revisions": "3 revisions",
+          "includes": [
+            "1 extra hook variant",
+            "Captions & music",
+            "Pattern interrupts"
+          ]
+        },
+        "Premium": {
+          "duration": "Up to 3 minutes",
+          "delivery": "7 days",
+          "revisions": "3 revisions",
+          "includes": [
+            "3 hook variants",
+            "Thumbnail included",
+            "Captions & music"
+          ]
+        }
+      }
+    },
+    {
+      "id": "aidoc",
+      "name": "AI Faceless Documentary",
+      "tag": "AI history & stories",
+      "blurb": "AI-generated visuals edited into documentary stories with voiceover sync.",
+      "includes": [
+        "AI scene generation",
+        "Voiceover sync",
+        "Captions & music"
+      ],
+      "prices": {
+        "Basic": 30,
+        "Standard": 75,
+        "Premium": 150
+      },
+      "packages": {
+        "Basic": {
+          "duration": "Up to 5 minutes",
+          "delivery": "3 days",
+          "revisions": "2 revisions",
+          "includes": [
+            "AI visuals",
+            "AI narration",
+            "Captions"
+          ]
+        },
+        "Standard": {
+          "duration": "Up to 10 minutes",
+          "delivery": "5 days",
+          "revisions": "2 revisions",
+          "includes": [
+            "AI visuals & narration",
+            "Captions & music",
+            "Story pacing"
+          ]
+        },
+        "Premium": {
+          "duration": "Up to 15 minutes",
+          "delivery": "7 days",
+          "revisions": "3 revisions",
+          "includes": [
+            "Thumbnail included",
+            "1 Short cut included",
+            "Captions & music"
+          ]
+        }
+      }
+    },
+    {
+      "id": "saas",
+      "name": "AI SaaS / Product Demo",
+      "tag": "Product explainers",
+      "blurb": "SaaS and product demo explainers that show the product in action, clearly.",
+      "includes": [
+        "UI animation",
+        "Screen mockups",
+        "Benefit-led script flow"
+      ],
+      "prices": {
+        "Basic": 30,
+        "Standard": 65,
+        "Premium": 130
+      },
+      "packages": {
+        "Basic": {
+          "duration": "Up to 30 seconds",
+          "delivery": "2 days",
+          "revisions": "1 revision",
+          "includes": [
+            "Screen recording edit",
+            "Captions",
+            "Clean zooms"
+          ]
+        },
+        "Standard": {
+          "duration": "Up to 60 seconds",
+          "delivery": "3 days",
+          "revisions": "2 revisions",
+          "includes": [
+            "AI voiceover",
+            "Captions & music",
+            "Your branding"
+          ]
+        },
+        "Premium": {
+          "duration": "Up to 2 minutes",
+          "delivery": "5 days",
+          "revisions": "3 revisions",
+          "includes": [
+            "Script help",
+            "Thumbnail included",
+            "Branding & music"
+          ]
+        }
+      }
+    }
+  ],
+  "extras": [
+    {
+      "id": "thumbnail",
+      "name": "Custom thumbnail",
+      "price": 5,
+      "per": "video"
+    },
+    {
+      "id": "rush",
+      "name": "Rush delivery (+25%)",
+      "price": 0,
+      "per": "percent"
+    },
+    {
+      "id": "source",
+      "name": "Source / project files",
+      "price": 15,
+      "per": "order"
+    }
+  ],
+  "bulkDiscounts": [
+    {
+      "minVideos": 10,
+      "off": 0.15
+    },
+    {
+      "minVideos": 5,
+      "off": 0.1
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+# JayTee Creations admin panel (Decap CMS)
+# ---------------------------------------------------------------
+# Repo is set. Remaining at deploy: connect login — Netlify Identity +
+# Git Gateway (easiest), or a GitHub OAuth app / decap bridge if hosting
+# on Cloudflare/Vercel. Until then /admin cannot log in or publish.
+backend:
+  name: github
+  repo: janshertareen1/jaytee-creations-website
+  branch: main
+
+# Local test mode: run `npx decap-server` + `npm run dev`, then open
+# http://localhost:3000/admin/ — edits write to local content/ files.
+local_backend: true
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+site_url: https://jayteecreations.com
+display_url: https://jayteecreations.com
+logo_url: ""
+
+collections:
+  # ---------- Projects (Work page + homepage Selected Work) ----------
+  - name: "projects"
+    label: "Projects"
+    files:
+      - name: "projects"
+        label: "All projects"
+        file: "content/projects.json"
+        fields:
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            summary: "{{title}} · {{category}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Category"
+                name: "category"
+                widget: "string"
+                hint: "Pick an existing one or type a NEW category name to create it. Existing: Advertisement, 3D Marketing, AI Content, Animation, Documentary, Faceless / Cashcow, Magnates Media, Motion Graphics, Shorts & Reels, Social Media, VFX, YouTube Video"
+              - { label: "Homepage category (optional, only if different)", name: "homeCategory", widget: "string", required: false }
+              - { label: "Client", name: "client", widget: "string" }
+              - label: "YouTube video ID"
+                name: "youtubeId"
+                widget: "string"
+                required: false
+                hint: "Just the ID from the YouTube link, e.g. UXfFfMjTYuU from youtube.com/watch?v=UXfFfMjTYuU. Leave empty if no video yet."
+              - label: "Custom thumbnail (optional)"
+                name: "thumbnail"
+                widget: "image"
+                required: false
+                hint: "Upload your own thumbnail, or leave empty to use the YouTube thumbnail automatically."
+              - { label: "Show on homepage Selected Work", name: "featured", widget: "boolean", default: false }
+              - label: "Short description (shown in the video popup)"
+                name: "description"
+                widget: "text"
+                hint: "1–2 sentences about the edit style/purpose."
+
+  # ---------- Blog ----------
+  - name: "blog"
+    label: "Blog posts"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} · {{date}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Short description (blog list + Google)", name: "description", widget: "text" }
+      - { label: "Cover image", name: "cover", widget: "image", required: false }
+      - { label: "Tags (comma separated)", name: "tags", widget: "string", required: false }
+      - { label: "SEO title (optional)", name: "seoTitle", widget: "string", required: false }
+      - { label: "SEO description (optional)", name: "seoDescription", widget: "text", required: false }
+      - { label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  # ---------- Prices & packages ----------
+  - name: "pricing"
+    label: "Prices & packages"
+    files:
+      - name: "pricing"
+        label: "Services, prices, extras"
+        file: "content/pricing.json"
+        fields:
+          - label: "Services"
+            name: "services"
+            widget: "list"
+            summary: "{{name}}"
+            fields:
+              - { label: "Service ID (do not change)", name: "id", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Tag line", name: "tag", widget: "string" }
+              - { label: "Short blurb", name: "blurb", widget: "text" }
+              - { label: "Highlights", name: "includes", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+              - label: "Prices (USD)"
+                name: "prices"
+                widget: "object"
+                fields:
+                  - { label: "Basic $", name: "Basic", widget: "number", value_type: "int" }
+                  - { label: "Standard $", name: "Standard", widget: "number", value_type: "int" }
+                  - { label: "Premium $", name: "Premium", widget: "number", value_type: "int" }
+              - label: "Packages"
+                name: "packages"
+                widget: "object"
+                fields:
+                  - &pkg
+                    label: "Basic package"
+                    name: "Basic"
+                    widget: "object"
+                    fields:
+                      - { label: "Duration included", name: "duration", widget: "string" }
+                      - { label: "Delivery time", name: "delivery", widget: "string" }
+                      - { label: "Revisions", name: "revisions", widget: "string" }
+                      - { label: "Includes", name: "includes", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+                  - <<: *pkg
+                    label: "Standard package"
+                    name: "Standard"
+                  - <<: *pkg
+                    label: "Premium package"
+                    name: "Premium"
+          - label: "Extras"
+            name: "extras"
+            widget: "list"
+            summary: "{{name}}"
+            fields:
+              - { label: "Extra ID (do not change)", name: "id", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Price $", name: "price", widget: "number", value_type: "int" }
+              - label: "Charged per"
+                name: "per"
+                widget: "select"
+                options: ["video", "order", "percent"]
+          - label: "Bulk discounts"
+            name: "bulkDiscounts"
+            widget: "list"
+            summary: "{{minVideos}}+ videos"
+            fields:
+              - { label: "Minimum videos", name: "minVideos", widget: "number", value_type: "int" }
+              - { label: "Discount (0.10 = 10% off)", name: "off", widget: "number", value_type: "float" }
+
+  # ---------- Testimonials & FAQ ----------
+  - name: "content"
+    label: "Testimonials & FAQ"
+    files:
+      - name: "testimonials"
+        label: "Testimonials"
+        file: "content/testimonials.json"
+        fields:
+          - label: "Testimonials"
+            name: "testimonials"
+            widget: "list"
+            summary: "{{role}}"
+            fields:
+              - { label: "Quote", name: "quote", widget: "text" }
+              - { label: "Who said it (role / company)", name: "role", widget: "string" }
+      - name: "faqs"
+        label: "FAQ"
+        file: "content/faqs.json"
+        fields:
+          - label: "Homepage FAQ"
+            name: "faqs"
+            widget: "list"
+            summary: "{{q}}"
+            fields: &faqFields
+              - { label: "Question", name: "q", widget: "string" }
+              - { label: "Answer", name: "a", widget: "text" }
+          - label: "FAQ page (full list)"
+            name: "expandedFaqs"
+            widget: "list"
+            summary: "{{q}}"
+            fields: *faqFields
+
+  # ---------- Site settings ----------
+  - name: "settings"
+    label: "Site settings"
+    files:
+      - name: "settings"
+        label: "Email, WhatsApp, socials, stats"
+        file: "content/settings.json"
+        fields:
+          - { label: "Brand name", name: "name", widget: "string" }
+          - { label: "Your name", name: "person", widget: "string" }
+          - { label: "Role line", name: "role", widget: "string" }
+          - { label: "Contact email", name: "email", widget: "string" }
+          - { label: "Site domain (https://…)", name: "domain", widget: "string" }
+          - label: "WhatsApp number"
+            name: "whatsapp"
+            widget: "string"
+            required: false
+            hint: "International format, digits only, e.g. 923001234567. Empty = no WhatsApp button."
+          - label: "Stats (homepage + about)"
+            name: "stats"
+            widget: "list"
+            summary: "{{value}} {{label}}"
+            fields:
+              - { label: "Value", name: "value", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
+          - label: "Social links"
+            name: "socials"
+            widget: "list"
+            summary: "{{name}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Handle shown", name: "handle", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }

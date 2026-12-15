@@ -1,0 +1,14 @@
+# Netlify deploy for JayTee Creations (Next.js static export + Decap CMS)
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# YouTube embeds (Error 153) need the page to send a Referer identifying
+# the embedder; this is the policy YouTube recommends.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "strict-origin-when-cross-origin"

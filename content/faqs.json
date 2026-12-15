@@ -1,0 +1,78 @@
+{
+  "faqs": [
+    {
+      "q": "How do I start an order?",
+      "a": "Build your order below — pick a video type, length and quantity, add extras, and generate your invoice summary. Then send your footage link — work starts after the 50% advance."
+    },
+    {
+      "q": "How fast is delivery?",
+      "a": "Shorts & Reels usually 24–48 hours. Documentaries and explainers depend on length — the deadline is confirmed before work starts. Rush delivery is available as an extra."
+    },
+    {
+      "q": "How many revisions are included?",
+      "a": "Every package includes revision rounds to polish pacing, captions and visuals. The exact rounds are confirmed with your invoice."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "50% advance to start, 50% on delivery. Local payment (bank / JazzCash / Easypaisa) and international options are shared with your invoice."
+    },
+    {
+      "q": "What do you need from me?",
+      "a": "Your raw footage or script/voiceover, any brand assets (logo, fonts, colors), and a reference video if you have a style in mind."
+    }
+  ],
+  "expandedFaqs": [
+    {
+      "q": "How do I start an order?",
+      "a": "Build your order below — pick a video type, length and quantity, add extras, and generate your invoice summary. Then send your footage link — work starts after the 50% advance."
+    },
+    {
+      "q": "How fast is delivery?",
+      "a": "Shorts & Reels usually 24–48 hours. Documentaries and explainers depend on length — the deadline is confirmed before work starts. Rush delivery is available as an extra."
+    },
+    {
+      "q": "How many revisions are included?",
+      "a": "Every package includes revision rounds to polish pacing, captions and visuals. The exact rounds are confirmed with your invoice."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "50% advance to start, 50% on delivery. Local payment (bank / JazzCash / Easypaisa) and international options are shared with your invoice."
+    },
+    {
+      "q": "What do you need from me?",
+      "a": "Your raw footage or script/voiceover, any brand assets (logo, fonts, colors), and a reference video if you have a style in mind."
+    },
+    {
+      "q": "What video types do you specialize in?",
+      "a": "Short-form (Reels/Shorts/TikTok), faceless cash-cow videos, Magnates Media style documentaries, Vox-style map explainers, ads & VSLs, AI faceless documentaries and AI SaaS/product demos."
+    },
+    {
+      "q": "How is the price of a project determined?",
+      "a": "By video type and length — every service has Basic, Standard and Premium packages with the duration included. The order builder on the homepage shows the exact total live, including bulk discounts and extras."
+    },
+    {
+      "q": "Can you meet a tight deadline?",
+      "a": "Usually yes. Shorts normally land in 24–48 hours, and rush delivery (+25%) moves your project to the front of the queue. The deadline is always confirmed before work starts."
+    },
+    {
+      "q": "Can you handle script and voiceover too?",
+      "a": "Yes. AI voiceover is included in explainer and AI documentary packages, and script help is included in the Premium SaaS demo package. For other services, send your script and it will be shaped for pacing during the edit."
+    },
+    {
+      "q": "What formats do you deliver?",
+      "a": "MP4 exports sized for where the video will live — 9:16 for Shorts/Reels/TikTok, 16:9 for YouTube, 1:1 for feeds. Source/project files are available as a $15 extra."
+    },
+    {
+      "q": "How do revisions work?",
+      "a": "Every package includes revision rounds (see the package details). Send one consolidated list of changes per round — pacing, captions, visuals, music — and the updated cut comes back for approval."
+    },
+    {
+      "q": "How do I send my footage?",
+      "a": "A Google Drive, Dropbox or WeTransfer link is perfect. Put the link in the contact form or send it with your invoice summary by email."
+    },
+    {
+      "q": "Do you work with clients outside Pakistan?",
+      "a": "Yes — most work is remote and international. Payment options for abroad (Payoneer/Wise) are shared with your invoice; local clients can pay by bank, JazzCash or Easypaisa."
+    }
+  ]
+}
