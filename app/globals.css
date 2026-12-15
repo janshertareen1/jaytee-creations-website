@@ -935,13 +935,16 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
   font-family:var(--body);font-weight:700;font-size:.92rem;color:var(--ink);
   background:transparent;border:0;border-radius:9px;padding:10px 12px;text-decoration:none}
 .share-menu button:hover,.share-menu a:hover{background:var(--wash)}
-.engage{margin-top:38px;max-width:780px}
+/* .engage reuses .panel (light "paper" card in BOTH themes), so its text
+   colours must be pinned to the paper palette — theme vars like --ink/--muted
+   turn near-white in dark mode and vanish on the cream panel. */
+.engage{margin-top:38px;max-width:780px;background:#fffdf8;color:#2a1c10}
 .engage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.engage-title{font-size:1.35rem;line-height:1.2;margin:4px 0 2px}
-.engage-sub{color:var(--muted);font-size:.92rem;margin:2px 0 0}
+.engage-title{font-size:1.35rem;line-height:1.2;margin:4px 0 2px;color:#2a1c10}
+.engage-sub{color:#6e5238;font-size:.92rem;margin:2px 0 0}
 .like-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex:none;
-  font-family:var(--body);font-weight:900;font-size:1rem;color:var(--ink);
-  background:var(--btn-line-bg);border:2px solid var(--line);border-radius:99px;padding:10px 20px;
+  font-family:var(--body);font-weight:900;font-size:1rem;color:#2a1c10;
+  background:#fff;border:2px solid rgba(122,84,40,.45);border-radius:99px;padding:10px 20px;
   transition:transform .15s,background .15s,border-color .15s}
 .like-btn:hover{transform:translateY(-2px);border-color:var(--amber2)}
 .like-btn .like-heart{font-size:1.25rem;line-height:1;color:var(--amber2)}
@@ -950,25 +953,26 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
 .like-word{font-size:.85rem;font-weight:800}
 .comment-form{display:grid;gap:10px;margin-top:18px}
 .comment-name,.comment-text{width:100%;box-sizing:border-box;font-family:var(--body);font-size:.98rem;
-  color:var(--ink);background:var(--card-soft);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+  color:#2a1c10;-webkit-text-fill-color:#2a1c10;caret-color:#e85d04;
+  background:#fff;border:2px solid rgba(122,84,40,.45);border-radius:12px;padding:12px 14px}
 .comment-text{resize:vertical;min-height:78px}
-.comment-name:focus,.comment-text:focus{outline:none;border-color:var(--amber2);box-shadow:0 0 0 3px var(--wash)}
-.comment-name::placeholder,.comment-text::placeholder{color:var(--muted)}
+.comment-name:focus,.comment-text:focus{outline:none;border-color:#e85d04;box-shadow:0 0 0 3px rgba(255,176,32,.25)}
+.comment-name::placeholder,.comment-text::placeholder{color:#8a6b4d;opacity:1}
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .comment-send{justify-self:start}
 .comment-send:disabled{opacity:.6;cursor:wait}
-.comment-error{color:var(--verdict);font-weight:700;font-size:.9rem;margin:0}
-.comment-ok{color:var(--fixed-color);font-weight:700;font-size:.9rem;margin:0}
+.comment-error{color:#b3402a;font-weight:700;font-size:.9rem;margin:0}
+.comment-ok{color:#14713f;font-weight:700;font-size:.9rem;margin:0}
 .comment-list{margin-top:24px;display:grid;gap:14px}
 .comment{display:flex;gap:12px;align-items:flex-start}
 .comment-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
   font-family:var(--head);font-size:1rem;color:#231300;
   background:linear-gradient(140deg,var(--amber),var(--amber2));border:2px solid #231300}
-.comment-body{flex:1;min-width:0;background:var(--card-soft);border:1.5px solid var(--line-soft);
-  border-radius:14px;padding:10px 14px}
-.comment-meta{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.comment-meta span{color:var(--muted);font-size:.8rem}
-.comment-txt{margin:4px 0 0;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.comment-body{flex:1;min-width:0;background:#fff;border:1.5px solid rgba(122,84,40,.22);
+  border-radius:14px;padding:10px 14px;color:#2a1c10}
+.comment-meta{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;color:#2a1c10}
+.comment-meta span{color:#8a6b4d;font-size:.8rem}
+.comment-txt{margin:4px 0 0;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;color:#2a1c10}
 @media(max-width:720px){
   .blog-top-row{gap:10px}
   .share-btn{padding:7px 13px;font-size:.8rem}
