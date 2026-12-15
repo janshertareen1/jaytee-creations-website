@@ -1,1 +1,43 @@
-{"domain":"https://jayteecreations.com","email":"businessjaytee.co@gmail.com","name":"JayTee Creations","person":"Jansher Tareen","role":"Video Editor & Motion Designer","socials":[{"handle":"@jaytee_creations1","name":"Instagram","url":"https://www.instagram.com/jaytee_creations1"},{"handle":"JayTee Creations","name":"Facebook","url":"https://www.facebook.com/"},{"handle":"@jaytee_creations1","name":"Threads","url":"https://www.threads.net/@jaytee_creations1"}],"stats":[{"label":"Years editing","value":"9+"},{"label":"Projects delivered","value":"500+"},{"label":"Shorts turnaround","value":"24–48h"},{"label":"Core services","value":"7"}],"whatsapp":"923111786067"}
+{
+  "domain": "https://jayteecreations.netlify.app",
+  "email": "businessjaytee.co@gmail.com",
+  "name": "JayTee Creations",
+  "person": "Jansher Tareen",
+  "role": "Video Editor & Motion Designer",
+  "socials": [
+    {
+      "handle": "@jaytee_creations1",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/jaytee_creations1"
+    },
+    {
+      "handle": "JayTee Creations",
+      "name": "Facebook",
+      "url": "https://www.facebook.com/"
+    },
+    {
+      "handle": "@jaytee_creations1",
+      "name": "Threads",
+      "url": "https://www.threads.net/@jaytee_creations1"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Years editing",
+      "value": "9+"
+    },
+    {
+      "label": "Projects delivered",
+      "value": "500+"
+    },
+    {
+      "label": "Shorts turnaround",
+      "value": "24–48h"
+    },
+    {
+      "label": "Core services",
+      "value": "7"
+    }
+  ],
+  "whatsapp": "923111786067"
+}

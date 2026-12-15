@@ -836,3 +836,46 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
 @media (prefers-reduced-motion:reduce){
   .page-hero .kicker,.page-hero .stat{animation:none}
 }
+
+/* ===== Dec 15, 2026 fixes (Jansher) ===== */
+/* Header: fewer nav titles (FAQ removed to footer + FAQ section button),
+   Order is the prominent amber button so direct ordering is obvious. */
+.hdr nav{gap:2px}
+.hdr .hdr-order{font-weight:900;letter-spacing:.01em;padding:11px 22px;
+  box-shadow:0 12px 30px rgba(255,138,0,.45),inset 0 0 0 2px rgba(35,19,0,.85)}
+.hdr .hdr-order:hover{transform:translateY(-1px)}
+.mobile-menu .menu-order{background:var(--amber);color:#231300;text-align:center;
+  font-weight:900;margin-top:8px;box-shadow:4px 4px 0 var(--bp-deep)}
+.mobile-menu .menu-order:hover{background:var(--amber);color:#231300}
+.faq-more{margin-top:22px;display:flex;justify-content:center}
+
+/* Mobile titles bigger (PC sizes unchanged — this block is <=720px only).
+   Hero was clamp(1.55rem,7vw,2.3rem) ≈ 27px on a 390px phone; now
+   12.4vw ≈ 48px, sized so the longest rotating word (EXPLAINERS) still
+   fits the padded hero width without overflow; CAN'T SKIP keeps its
+   .69em width-match to PEOPLE. */
+@media(max-width:720px){
+  .hero h1{font-size:clamp(2.4rem,12.4vw,4rem);line-height:.96}
+  .page-title{font-size:clamp(2.35rem,11vw,3.4rem)}
+  .blog-title{font-size:clamp(2rem,9vw,3rem)}
+  .title3d.sm{font-size:clamp(1.95rem,7.8vw,2.8rem)}
+}
+
+/* Header CTA hide-on-scroll: once the bottom floating pill appears
+   (>500px, .hdr-scrolled), header Book a Call / Order Now collapse away
+   smoothly. Animating max-width (not display) lets logo/nav/toggle glide
+   into their new alignment with no jump; returning to top reverses it.
+   Mobile (<=720px) already hides .hdr-cta, so this is desktop/tablet. */
+/* padding+negative margin give the Order button shadow room inside the
+   overflow:hidden collapse box without shifting its visible position */
+.hdr-cta{max-width:380px;opacity:1;overflow:hidden;white-space:nowrap;
+  padding:10px 8px;margin:-10px -8px;
+  transition:max-width .45s cubic-bezier(.2,.9,.3,1),opacity .3s ease,
+    transform .45s cubic-bezier(.2,.9,.3,1),margin .45s cubic-bezier(.2,.9,.3,1),
+    padding .45s cubic-bezier(.2,.9,.3,1)}
+.hdr-scrolled .hdr-cta{max-width:0;opacity:0;transform:translateY(-6px) scale(.96);
+  margin-left:-26px;padding-left:0;padding-right:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .hdr-cta{transition:none}
+  .hdr-scrolled .hdr-cta{transform:none}
+}

@@ -18,12 +18,16 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Runs before first paint: saved choice wins, else OS preference, else light.
-const themeInit = `try{var t=localStorage.getItem("jaytee-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}`;
+// Runs before first paint on EVERY route: saved choice wins (localStorage,
+ // cookie fallback), else OS preference, else light. NOTE: <html> must NOT
+ // carry a data-theme prop in JSX — React hydration would patch it back to
+ // that value after this script ran, resetting night mode to day on every
+ // page change (the bug Jansher reported Dec 15, 2026).
+const themeInit = `try{var t=localStorage.getItem("jaytee-theme");if(t!=="dark"&&t!=="light"){var m=document.cookie.match(/(?:^|; )jaytee-theme=(dark|light)/);t=m?m[1]:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){document.documentElement.dataset.theme="light"}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>

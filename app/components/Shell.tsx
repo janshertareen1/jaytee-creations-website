@@ -7,7 +7,6 @@ const NAV: [string, string][] = [
   ["/work", "Work"],
   ["/about", "About"],
   ["/blog", "Blog"],
-  ["/faq", "FAQ"],
   ["/contact", "Contact"],
 ];
 
@@ -49,13 +48,27 @@ export function AliveBackground() {
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    // Re-assert the saved choice on mount so it survives page changes.
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("jaytee-theme"); } catch {}
+    if (saved !== "dark" && saved !== "light") {
+      const m = document.cookie.match(/(?:^|; )jaytee-theme=(dark|light)/);
+      saved = m ? m[1] : null;
+    }
+    const current = saved === "dark" || saved === "light"
+      ? saved
+      : (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    document.documentElement.dataset.theme = current;
+    document.documentElement.style.colorScheme = current;
+    setTheme(current);
   }, []);
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
     try { localStorage.setItem("jaytee-theme", next); } catch {}
+    document.cookie = `jaytee-theme=${next}; path=/; max-age=31536000; SameSite=Lax`;
   };
   return (
     <button className="theme-btn" onClick={toggle}
@@ -70,15 +83,24 @@ export function ThemeToggle() {
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  // Past 500px the bottom floating pill appears, so the header CTA buttons
+  // hide (smooth width collapse) to give the header space; back at the top
+  // they return. Same threshold as the floating pill in Shell below.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 500);
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   return (
     <>
-      <header className="hdr">
+      <header className={"hdr" + (scrolled ? " hdr-scrolled" : "")}>
         <a className="logo" href="/"><span className="logo-mark">JT</span><span>JayTee Creations<small>VIDEO EDITING STUDIO</small></span></a>
         <nav>{NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav>
         <ThemeToggle />
-        <div className="hdr-cta">
-          <a className="btn btn-ghost" href="/contact">Book a Call</a>
-          <a className="btn btn-amber" href="/#order">Start a Project</a>
+        <div className="hdr-cta" aria-hidden={scrolled}>
+          <a className="btn btn-ghost" href="/contact" tabIndex={scrolled ? -1 : 0}>Book a Call</a>
+          <a className="btn btn-amber hdr-order" href="/#order" tabIndex={scrolled ? -1 : 0}>Order Now</a>
         </div>
         <button className="burger" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
       </header>
@@ -86,7 +108,7 @@ export function Header() {
         <nav className="mobile-menu">
           {NAV.map(([h, l]) => <a key={h} href={h} onClick={() => setMenuOpen(false)}>{l}</a>)}
           <a href="/contact" onClick={() => setMenuOpen(false)}>Book a Call</a>
-          <a href="/#order" onClick={() => setMenuOpen(false)}>Start a Project</a>
+          <a className="menu-order" href="/#order" onClick={() => setMenuOpen(false)}>Order Now →</a>
         </nav>
       )}
     </>

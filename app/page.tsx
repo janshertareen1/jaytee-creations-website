@@ -335,17 +335,31 @@ export default function Home() {
 
   const [theme, setTheme] = useState<"light" | "dark">("light");
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    // Re-assert the saved choice on mount so it survives page changes.
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("jaytee-theme"); } catch {}
+    if (saved !== "dark" && saved !== "light") {
+      const m = document.cookie.match(/(?:^|; )jaytee-theme=(dark|light)/);
+      saved = m ? m[1] : null;
+    }
+    const current = saved === "dark" || saved === "light"
+      ? saved
+      : (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    document.documentElement.dataset.theme = current;
+    document.documentElement.style.colorScheme = current;
+    setTheme(current);
   }, []);
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
     try { localStorage.setItem("jaytee-theme", next); } catch {}
+    document.cookie = `jaytee-theme=${next}; path=/; max-age=31536000; SameSite=Lax`;
   };
 
   const navLinks: [string, string][] = [
-    ["#services", "Services"], ["/work", "Work"], ["/about", "About"], ["#order", "Order"], ["/blog", "Blog"], ["/faq", "FAQ"], ["/contact", "Contact"],
+    ["#services", "Services"], ["/work", "Work"], ["/about", "About"], ["/blog", "Blog"], ["/contact", "Contact"],
   ];
 
   return (
@@ -358,7 +372,7 @@ export default function Home() {
           <span key={"f" + i} className={"floater floater-" + f.kind} style={{ left: f.left + "%", fontSize: f.size, width: f.kind === "frame" ? f.size : undefined, height: f.kind === "frame" ? Math.round(f.size * 0.72) : undefined, opacity: f.op, animationDuration: f.dur + "s", animationDelay: f.delay + "s" }}>{FLOATER_GLYPH[f.kind]}</span>
         ))}
       </div>
-      <header className="hdr">
+      <header className={"hdr" + (showFloat ? " hdr-scrolled" : "")}>
         <a className="logo" href="/"><span className="logo-mark">JT</span><span>JayTee Creations<small>VIDEO EDITING STUDIO</small></span></a>
         <nav>{navLinks.map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav>
         <button className="theme-btn" onClick={toggleTheme}
@@ -368,9 +382,9 @@ export default function Home() {
           <span className="sun" aria-hidden="true">☀️</span>
           <span className="moon" aria-hidden="true">🌙</span>
         </button>
-        <div className="hdr-cta">
-          <a className="btn btn-ghost" href="/contact">Book a Call</a>
-          <a className="btn btn-amber" href="#order">Start a Project</a>
+        <div className="hdr-cta" aria-hidden={showFloat}>
+          <a className="btn btn-ghost" href="/contact" tabIndex={showFloat ? -1 : 0}>Book a Call</a>
+          <a className="btn btn-amber hdr-order" href="#order" tabIndex={showFloat ? -1 : 0}>Order Now</a>
         </div>
         <button className="burger" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
       </header>
@@ -378,7 +392,7 @@ export default function Home() {
         <nav className="mobile-menu">
           {navLinks.map(([h, l]) => <a key={h} href={h} onClick={() => setMenuOpen(false)}>{l}</a>)}
           <a href="/contact" onClick={() => setMenuOpen(false)}>Book a Call</a>
-          <a href="#order" onClick={() => setMenuOpen(false)}>Start a Project</a>
+          <a className="menu-order" href="#order" onClick={() => setMenuOpen(false)}>Order Now →</a>
         </nav>
       )}
 
@@ -677,6 +691,9 @@ export default function Home() {
               {openFaq === i && <p>{f.a}</p>}
             </div>
           ))}
+        </div>
+        <div className="faq-more rv">
+          <a className="btn btn-line" href="/faq">See all FAQs →</a>
         </div>
       </section>
 
