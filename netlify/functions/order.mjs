@@ -19,6 +19,29 @@ const WHATSAPP = "+923111786067";
 const money = (n) => "$" + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, "");
 const clean = (v, max = 300) => String(v ?? "").trim().slice(0, max);
 
+// Estimated delivery scales with quantity: per-video time x qty
+// (1 video 2 days -> 2 videos 4 days -> 3 videos 6 days).
+// Recomputed here server-side from pricing.json — never from the client.
+// Rush does not change the number of days; it moves the order to the
+// front of the queue (same as the site copy). Keep in sync with
+// scaleDelivery() in app/page.tsx.
+function scaleDelivery(delivery, qty) {
+  if (qty <= 1) return delivery;
+  const suffix = delivery.includes("·") ? " ·" + delivery.split("·")[1] : "";
+  const core = delivery.split("·")[0].trim();
+  const fmtDays = (d) => `${d} day${d === 1 ? "" : "s"}`;
+  const range = core.match(/^(\d+)\s*[–-]\s*(\d+)\s*hours?$/i);
+  if (range) return `${(+range[1] * qty) / 24}-${(+range[2] * qty) / 24} days${suffix}`;
+  const hours = core.match(/^(\d+)\s*hours?$/i);
+  if (hours) {
+    const h = +hours[1] * qty;
+    return (h >= 48 ? fmtDays(h / 24) : `${h} hours`) + suffix;
+  }
+  const days = core.match(/^(\d+)\s*days?$/i);
+  if (days) return fmtDays(+days[1] * qty) + suffix;
+  return delivery;
+}
+
 function computeOrder(body) {
   const svc = pricing.services.find((s) => s.id === body.service);
   if (!svc) throw new Error("Unknown video type.");
@@ -48,7 +71,9 @@ function computeOrder(body) {
   if (thumbAmt > 0) items.push({ label: `Custom thumbnails x ${qty}`, amount: thumbAmt });
   if (sourceAmt > 0) items.push({ label: "Source / project files", amount: sourceAmt });
   if (rushAmt > 0) items.push({ label: "Rush delivery (+25%)", amount: rushAmt });
-  return { svc, pkg, qty, items, total, advance: total / 2, delivery: svc.packages[pkg].delivery };
+  const perVideoDelivery = svc.packages[pkg].delivery;
+  return { svc, pkg, qty, items, total, advance: total / 2,
+    delivery: scaleDelivery(perVideoDelivery, qty), perVideoDelivery, rush: !!body.rush };
 }
 
 async function buildPdf({ invoiceNo, date, client, order, paymentDetails }) {
@@ -75,7 +100,7 @@ async function buildPdf({ invoiceNo, date, client, order, paymentDetails }) {
   y -= 20; text("Status:", 50, 11); 
   page.drawRectangle({ x: 100, y: y - 4, width: 150, height: 20, borderColor: amber, borderWidth: 1.5 });
   text("PAYMENT PENDING", 108, 11, bold, amber);
-  right(`Est. delivery: ${order.delivery}`, 11, regular, muted);
+  right(`Est. delivery: ${order.delivery}${order.qty > 1 ? ` (${order.perVideoDelivery} per video x ${order.qty})` : ""}${order.rush ? " - rush" : ""}`, 11, regular, muted);
 
   y -= 44; text("BILLED TO", 50, 10, bold, amber);
   const clientLines = [
@@ -172,7 +197,7 @@ export default async (req) => {
     "Bank / IBAN: PK00 XXXX 0000 0000 0000 0000 (dummy)";
 
   const pdfBase64 = await buildPdf({ invoiceNo, date, client, order, paymentDetails });
-  const base = { ok: true, invoiceNo, total: order.total, advance: order.advance, pdfBase64 };
+  const base = { ok: true, invoiceNo, total: order.total, advance: order.advance, delivery: order.delivery, pdfBase64 };
 
   if (!process.env.BREVO_API_KEY) {
     return json(200, { ...base, emailed: false,
@@ -185,12 +210,12 @@ export default async (req) => {
     await sendEmail({
       to: client.email, toName: client.name, invoiceNo, pdfBase64,
       subject: `Your JayTee Creations invoice ${invoiceNo} — ${money(order.total)} (50% advance ${money(order.advance)})`,
-      html: `<p>Hi ${esc(client.name)},</p><p>Thanks for your order. Your invoice <b>${invoiceNo}</b> is attached (total <b>${money(order.total)}</b>, advance to start <b>${money(order.advance)}</b>, status: PAYMENT PENDING).</p><p>Pay the advance using the payment details on the invoice, then send your receipt to ${BUSINESS_EMAIL} or WhatsApp ${WHATSAPP} quoting ${invoiceNo}. Work starts after payment confirmation.</p><p>— JayTee Creations</p>`,
+      html: `<p>Hi ${esc(client.name)},</p><p>Thanks for your order. Your invoice <b>${invoiceNo}</b> is attached (total <b>${money(order.total)}</b>, advance to start <b>${money(order.advance)}</b>, est. delivery <b>${esc(order.delivery)}</b>${order.qty > 1 ? ` for ${order.qty} videos (${esc(order.perVideoDelivery)} per video)` : ""}, status: PAYMENT PENDING).</p><p>Pay the advance using the payment details on the invoice, then send your receipt to ${BUSINESS_EMAIL} or WhatsApp ${WHATSAPP} quoting ${invoiceNo}. Work starts after payment confirmation.</p><p>— JayTee Creations</p>`,
     });
     await sendEmail({
       to: BUSINESS_EMAIL, toName: "JayTee Creations", invoiceNo, pdfBase64,
       subject: `New order ${invoiceNo} — ${client.name} — ${money(order.total)} (advance ${money(order.advance)})`,
-      html: `<p>New website order <b>${invoiceNo}</b>: ${esc(order.svc.name)} ${order.pkg} x ${order.qty}, total <b>${money(order.total)}</b>, advance <b>${money(order.advance)}</b>. Invoice PDF attached (also sent to the client).</p><table>${detailRows}</table><p>Client will send the payment receipt — confirm payment yourself before starting.</p>`,
+      html: `<p>New website order <b>${invoiceNo}</b>: ${esc(order.svc.name)} ${order.pkg} x ${order.qty}, total <b>${money(order.total)}</b>, advance <b>${money(order.advance)}</b>, est. delivery <b>${esc(order.delivery)}</b>${order.rush ? " (rush)" : ""}. Invoice PDF attached (also sent to the client).</p><table>${detailRows}</table><p>Client will send the payment receipt — confirm payment yourself before starting.</p>`,
     });
     return json(200, { ...base, emailed: true });
   } catch (e) {

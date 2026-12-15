@@ -11,7 +11,7 @@
 //   1. copies tools/preview-all into app/ (preview-only route, all pages)
 //   2. next build
 //   3. inlines previews: home, service (documentary), work, about, contact,
-//      and preview-final-all-v15.html (all pages incl. blog, hash navigation)
+//      and preview-final-all-v16.html (all pages incl. blog, hash navigation)
 //   4. removes app/preview-all and rebuilds so out/ is the real site only
 import { execSync } from "node:child_process";
 import fs from "node:fs";
@@ -67,7 +67,7 @@ try {
   inline("work.html", "preview-final-work.html");
   inline("about.html", "preview-final-about.html");
   inline("contact.html", "preview-final-contact.html");
-  inline("preview-all.html", "preview-final-all-v15.html");
+  inline("preview-all.html", "preview-final-all-v16.html");
 } finally {
   fs.rmSync(path.join(root, "app/preview-all"), { recursive: true, force: true });
 }

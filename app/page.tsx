@@ -6,6 +6,30 @@ import { WhatsAppFloat } from "./components/Shell";
 
 const money = (n: number) => "$" + (Number.isInteger(n) ? n.toLocaleString() : n.toFixed(2));
 
+// Estimated delivery scales with quantity: per-video time x qty
+// (1 video 2 days -> 2 videos 4 days -> 3 videos 6 days).
+// Keep in sync with scaleDelivery() in netlify/functions/order.mjs,
+// which recomputes the same value server-side for the invoice PDF.
+function scaleDelivery(delivery: string, qty: number): string {
+  if (qty <= 1) return delivery;
+  const suffix = delivery.includes("·") ? " ·" + delivery.split("·")[1] : "";
+  const core = delivery.split("·")[0].trim();
+  const fmtDays = (d: number) => `${d} day${d === 1 ? "" : "s"}`;
+  const range = core.match(/^(\d+)\s*[–-]\s*(\d+)\s*hours?$/i);
+  if (range) {
+    const lo = (+range[1] * qty) / 24, hi = (+range[2] * qty) / 24;
+    return `${lo}–${hi} days${suffix}`;
+  }
+  const hours = core.match(/^(\d+)\s*hours?$/i);
+  if (hours) {
+    const h = +hours[1] * qty;
+    return (h >= 48 ? fmtDays(h / 24) : `${h} hours`) + suffix;
+  }
+  const days = core.match(/^(\d+)\s*days?$/i);
+  if (days) return fmtDays(+days[1] * qty) + suffix;
+  return delivery;
+}
+
 function useParallax(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current;
@@ -638,7 +662,7 @@ export default function Home() {
               <label><input type="checkbox" checked={rush} onChange={(e) => { setRush(e.target.checked); touch(); }} /> Rush delivery <b>+25%</b></label>
               <label><input type="checkbox" checked={source} onChange={(e) => { setSource(e.target.checked); touch(); }} /> Source / project files <b>+$15</b></label>
             </div>
-            <p className="fine">Est. delivery: <b>{oPkgInfo.delivery}</b>{rush ? " · rush moves you to the front of the queue" : ""}. Exact deadline confirmed on your invoice.</p>
+            <p className="fine">Est. delivery: <b>{scaleDelivery(oPkgInfo.delivery, qty)}</b>{qty > 1 ? ` for ${qty} videos (${oPkgInfo.delivery} per video)` : ""}{rush ? " · rush moves you to the front of the queue" : ""}. Exact deadline confirmed on your invoice.</p>
           </div>
 
           <div className="panel rv">
@@ -651,6 +675,7 @@ export default function Home() {
               {rushAmt > 0 && <div><span>Rush delivery +25%</span><b>{money(rushAmt)}</b></div>}
               <div className="sum-total"><span>TOTAL</span><b>{money(total)}</b></div>
               <div><span>Advance to start (50%)</span><b>{money(total / 2)}</b></div>
+              <div><span>Est. delivery</span><b>{scaleDelivery(oPkgInfo.delivery, qty)}</b></div>
             </div>
             <p className="mono-label" style={{marginTop:24}}>3 · YOUR DETAILS</p>
             <div className="client-fields">
