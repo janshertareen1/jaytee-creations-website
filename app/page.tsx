@@ -279,6 +279,10 @@ export default function Home() {
   const [oService, setOService] = useState("documentary");
   const [oTier, setOTier] = useState<PkgName>("Standard"); // length tier = package duration
   const [invoiceNo, setInvoiceNo] = useState<string | null>(null);
+  const [client, setClient] = useState({ name: "", email: "", whatsapp: "", country: "", footage: "", deadline: "", note: "", website: "" });
+  const [orderState, setOrderState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [orderMsg, setOrderMsg] = useState("");
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   useEffect(() => {
     // Preselect BOTH service and package tier, e.g. a service page's
     // "Order Premium" arrives as /?service=documentary&package=premium#order
@@ -315,13 +319,35 @@ export default function Home() {
   const sourceAmt = source ? 15 : 0;
   const rushAmt = rush ? (bulkBase - bulkAmt) * 0.25 : 0;
   const total = bulkBase - bulkAmt + thumbAmt + sourceAmt + rushAmt;
-  const touch = () => setInvoiceNo(null);
+  const touch = () => { setInvoiceNo(null); setOrderState("idle"); setPdfUrl(null); };
   const jumpOrder = (id: string, pkg: PkgName) => {
     setOService(id); setOTier(pkg); setInvoiceNo(null);
     document.getElementById("order")?.scrollIntoView({ behavior: "smooth" });
   };
-  const generateInvoice = () =>
-    setInvoiceNo(`JT-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`);
+  const placeOrder = async () => {
+    if (!client.name.trim()) { setOrderState("error"); setOrderMsg("Please enter your name in Your Details."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(client.email.trim())) { setOrderState("error"); setOrderMsg("Please enter a valid email address."); return; }
+    setOrderState("sending"); setOrderMsg("");
+    try {
+      const res = await fetch("/.netlify/functions/order", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ service: oService, package: oTier, quantity: qty,
+          thumbnail: thumb, rush, sourceFiles: source, ...client }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong. Please try again or WhatsApp us.");
+      setInvoiceNo(data.invoiceNo);
+      if (data.pdfBase64) {
+        const bytes = Uint8Array.from(atob(data.pdfBase64), (c) => c.charCodeAt(0));
+        setPdfUrl(URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })));
+      }
+      setOrderState("done");
+      setOrderMsg(data.warning || "Invoice emailed to you — check your inbox (and spam folder).");
+    } catch (e) {
+      setOrderState("error");
+      setOrderMsg(e instanceof Error ? e.message : "Something went wrong. Please try again or WhatsApp us.");
+    }
+  };
 
   const [phase, setPhase] = useState(1);
   useEffect(() => {
@@ -589,7 +615,7 @@ export default function Home() {
 
       {/* ===== 06 ORDER (two linked boxes) ===== */}
       <section className="sec" id="order">
-        <div className="sec-head rv"><span className="sec-no">06</span><h2 className="title3d sm">BUILD YOUR ORDER</h2><p>Left: your video and extras. Right: the complete invoice detail. Everything updates live — no surprises.</p></div>
+        <div className="sec-head rv"><span className="sec-no">06</span><h2 className="title3d sm">BUILD YOUR ORDER</h2><p>Pick your video, add your details, place the order — your invoice PDF is emailed to you. Pay the 50% advance to start.</p></div>
         <div className="order-grid">
           <div className="panel rv">
             <p className="mono-label">1 · YOUR VIDEO</p>
@@ -615,10 +641,21 @@ export default function Home() {
               <label><input type="checkbox" checked={source} onChange={(e) => { setSource(e.target.checked); touch(); }} /> Source / project files <b>+$15</b></label>
             </div>
             <p className="fine">Est. delivery: <b>{oPkgInfo.delivery}</b>{rush ? " · rush moves you to the front of the queue" : ""}. Exact deadline confirmed on your invoice.</p>
+            <p className="mono-label" style={{marginTop:26}}>2 · YOUR DETAILS</p>
+            <div className="client-fields">
+              <label>Your name *<input value={client.name} onChange={(e) => setClient({ ...client, name: e.target.value })} placeholder="Full name" autoComplete="name" /></label>
+              <label>Email *<input type="email" value={client.email} onChange={(e) => setClient({ ...client, email: e.target.value })} placeholder="you@example.com" autoComplete="email" /></label>
+              <label>WhatsApp (optional)<input value={client.whatsapp} onChange={(e) => setClient({ ...client, whatsapp: e.target.value })} placeholder="+92 ..." autoComplete="tel" /></label>
+              <label>Country<input value={client.country} onChange={(e) => setClient({ ...client, country: e.target.value })} placeholder="Country" autoComplete="country-name" /></label>
+              <label>Footage / brief link<input value={client.footage} onChange={(e) => setClient({ ...client, footage: e.target.value })} placeholder="Google Drive / WeTransfer link" /></label>
+              <label>Deadline<input value={client.deadline} onChange={(e) => setClient({ ...client, deadline: e.target.value })} placeholder="e.g. 20 Dec" /></label>
+              <label className="wide">Note<textarea rows={3} value={client.note} onChange={(e) => setClient({ ...client, note: e.target.value })} placeholder="Style references, script, anything we should know" /></label>
+              <input className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" value={client.website} onChange={(e) => setClient({ ...client, website: e.target.value })} />
+            </div>
           </div>
 
           <div className="panel rv">
-            <p className="mono-label">2 · INVOICE DETAIL</p>
+            <p className="mono-label">3 · INVOICE DETAIL</p>
             <div className="summary">
               <div><span>{oSvc.name} · {oPkgInfo.duration} × {qty}</span><b>{money(editingSubtotal)}</b></div>
               {bulkAmt > 0 && <div className="save"><span>Bulk discount −{bulkOff * 100}% (you save)</span><b>−{money(bulkAmt)}</b></div>}
@@ -628,10 +665,12 @@ export default function Home() {
               <div className="sum-total"><span>TOTAL</span><b>{money(total)}</b></div>
               <div><span>Advance to start (50%)</span><b>{money(total / 2)}</b></div>
             </div>
-            <button className="btn btn-amber big full" onClick={generateInvoice}>Generate Invoice</button>
-            {invoiceNo && (
+            <button className="btn btn-amber big full" onClick={placeOrder} disabled={orderState === "sending"}>
+              {orderState === "sending" ? "Placing order…" : "Place Order"}</button>
+            {orderState === "error" && <p className="order-error">{orderMsg}</p>}
+            {orderState === "done" && invoiceNo && (
               <div className="invoice">
-                <p className="mono-label">INVOICE {invoiceNo} — DEMO ONLY, NO ORDER SUBMITTED</p>
+                <p className="mono-label">✓ ORDER PLACED — INVOICE {invoiceNo} · PAYMENT PENDING</p>
                 <div><span>{oSvc.name} · {oPkgInfo.duration} × {qty}</span><b>{money(bulkBase)}</b></div>
                 {bulkAmt > 0 && <div><span>Bulk discount −{bulkOff * 100}%</span><b>−{money(bulkAmt)}</b></div>}
                 {thumbAmt > 0 && <div><span>Thumbnails × {qty}</span><b>{money(thumbAmt)}</b></div>}
@@ -639,7 +678,9 @@ export default function Home() {
                 {rushAmt > 0 && <div><span>Rush delivery +25%</span><b>{money(rushAmt)}</b></div>}
                 <div className="inv-total"><span>Total</span><b>{money(total)}</b></div>
                 <div><span>Advance to start (50%)</span><b>{money(total / 2)}</b></div>
-                <p className="fine">Next step: send invoice {invoiceNo} + your footage link to {brand.email}. Work starts after the advance.</p>
+                <p className="fine">{orderMsg}</p>
+                <p className="fine">Next: pay the 50% advance using the payment details on your invoice PDF, then send the receipt to {brand.email} or WhatsApp, quoting {invoiceNo}. Work starts after payment confirmation.</p>
+                {pdfUrl && <a className="btn btn-amber full" href={pdfUrl} download={`invoice-${invoiceNo}.pdf`}>Download Invoice PDF</a>}
               </div>
             )}
           </div>

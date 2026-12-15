@@ -97,3 +97,39 @@ hand-made previews missed the percent-encoded `services/[slug]` chunk, which mad
 7. **Google Search Console** — verify ownership, submit sitemap.xml, request indexing (Muse does this; Jansher only logs into his Google account).
 8. Confirm Facebook page URL in `content/settings.json` socials (currently generic facebook.com placeholder).
 9. **Admin panel** — repo set in `public/admin/config.yml`; connect OAuth/login at deploy (see "Admin panel" above).
+
+## Order system (real, Dec 15 2026)
+
+Homepage order panel collects client details (name*, email*, WhatsApp,
+country, footage/brief link, deadline, note) and POSTs to the Netlify
+Function `netlify/functions/order.mjs`, which:
+- recomputes the price server-side from `content/pricing.json`
+  (client-sent totals are ignored),
+- generates a branded PDF invoice (invoice no. `JT-YYYYMMDD-XXXX`,
+  PAYMENT PENDING, 50% advance, payment details, next steps),
+- emails the PDF to the client AND a copy with client details to
+  businessjaytee.co@gmail.com via Brevo,
+- returns the PDF to the browser for instant download (works even
+  before email is configured; a warning is shown instead).
+Honeypot field drops bots. Payment confirmation stays manual:
+client sends receipt by email/WhatsApp, Jansher confirms himself.
+
+### One-time setup (Jansher, ~10 min)
+1. Free account at brevo.com (use businessjaytee.co@gmail.com).
+2. Brevo: verify sender — Senders & IP > Add sender
+   businessjaytee.co@gmail.com, click the verification email.
+   (Later, with own domain: authenticate the domain in Brevo for
+   better deliverability.)
+3. Brevo: SMTP & API > API Keys > create key. Copy it — never paste
+   it in chat.
+4. Netlify: Site configuration > Environment variables > add:
+   - `BREVO_API_KEY` = the Brevo key
+   - `ORDER_FROM_EMAIL` = businessjaytee.co@gmail.com
+   - `PAYMENT_DETAILS` = account details printed on invoices,
+     one per line, e.g. "JazzCash: 03xx-xxxxxxx (Name)" /
+     "Bank: ... IBAN ..." / "Payoneer: ...". Until set, invoices show
+     clearly-labeled DUMMY account details (03XX-XXXXXXX) so the
+     layout can be tested — set the real details in this env var
+     before taking real orders; no code change needed.
+5. Redeploy (Deploys > Trigger deploy) so env vars take effect,
+   then place a test order with your own email.

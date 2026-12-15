@@ -905,3 +905,15 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
   .hdr{padding:9px 14px 9px 16px;gap:10px}
   .hdr-book,.hdr-actions .hdr-order{display:none}
 }
+
+/* order: client details + states */
+.client-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.client-fields label{margin:10px 0;font-size:.88rem}
+.client-fields .wide{grid-column:1/-1}
+.client-fields input,.client-fields textarea{width:100%;margin-top:7px;padding:12px;border:2px solid var(--paper-ink);border-radius:5px;background:#fffdf8;color:#2a1c10;font:inherit;font-weight:600}
+.client-fields textarea{resize:vertical}
+.hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.order-error{margin-top:14px;padding:12px 14px;border:2px solid #b3261e;border-radius:6px;background:#fdeceb;color:#7a1a14;font-weight:700;font-size:.92rem}
+.panel .btn[disabled]{opacity:.65;cursor:wait}
+.invoice .btn{margin-top:14px;text-align:center}
+@media(max-width:560px){.client-fields{grid-template-columns:1fr}}
