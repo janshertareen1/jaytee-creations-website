@@ -7,93 +7,179 @@
   <title>JayTee Creations — Admin</title>
   <link rel="icon" href="/admin/logo.svg" />
   <style>
-    /* JayTee Creations admin theme — charcoal + amber.
-       Cosmetic only: targets Decap CMS UI containers by their stable
-       component-name class fragments. No behaviour is changed. */
+    /* JayTee Creations admin — LIGHT warm theme (like site day mode).
+       Cosmetic only. Targets Decap CMS by component-name class fragments
+       + structural selectors. Inner editor screens styled as cards. */
     :root{
-      --jt-bg:#14120f; --jt-panel:#1e1b16; --jt-panel2:#26221b;
-      --jt-line:#3a342a; --jt-text:#f4efe6; --jt-muted:#b8ae9c;
-      --jt-amber:#f5a623; --jt-amber-dark:#c97f0a;
+      --jt-bg:#faf6ee; --jt-panel:#ffffff; --jt-panel2:#fffaf0;
+      --jt-line:#eadfc9; --jt-line2:#dcc9a3;
+      --jt-text:#211c12; --jt-muted:#6f6450;
+      --jt-amber:#f5a623; --jt-amber-dark:#c97f0a; --jt-amber-soft:#fdf0d7;
     }
     body{
       background:
-        radial-gradient(900px 500px at 85% -10%, rgba(245,166,35,.14), transparent 60%),
-        radial-gradient(700px 500px at -10% 110%, rgba(245,166,35,.08), transparent 60%),
+        radial-gradient(900px 500px at 85% -10%, rgba(245,166,35,.16), transparent 60%),
+        radial-gradient(700px 500px at -10% 110%, rgba(245,166,35,.10), transparent 60%),
         var(--jt-bg) !important;
-      color:var(--jt-text);
-      font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--jt-text) !important;
+      font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif !important;
     }
-    /* Top header bar */
-    [class*="AppHeader"]{
-      background:rgba(20,18,15,.92) !important;
+    /* ---------- Top header / toolbar ---------- */
+    [class*="AppHeader"],[class*="EditorToolbar"],[class*="ToolbarContainer"]{
+      background:rgba(255,255,255,.95) !important;
       border-bottom:1px solid var(--jt-line) !important;
-      box-shadow:0 6px 24px rgba(0,0,0,.35) !important;
+      box-shadow:0 4px 18px rgba(120,90,20,.08) !important;
       backdrop-filter:blur(8px);
+      color:var(--jt-text) !important;
     }
-    [class*="AppHeader"] a, [class*="AppHeader"] button{ color:var(--jt-text) !important; }
-    /* Sidebar / collection list */
+    [class*="AppHeader"] a,[class*="AppHeader"] button,
+    [class*="EditorToolbar"] a,[class*="EditorToolbar"] button{ color:var(--jt-text) !important; }
+    /* ---------- Sidebar / collection menu ---------- */
     [class*="Sidebar"], aside{
-      background:var(--jt-panel) !important;
-      border-right:1px solid var(--jt-line) !important;
-      border-radius:16px;
-    }
-    [class*="Sidebar"] a{ color:var(--jt-muted) !important; border-radius:10px; }
-    [class*="Sidebar"] a:hover{ color:var(--jt-text) !important; background:var(--jt-panel2) !important; }
-    [class*="Sidebar"] a[class*="active"], [class*="Sidebar"] [aria-current="page"]{
-      color:#171512 !important; background:var(--jt-amber) !important; font-weight:700;
-    }
-    /* Cards / entry list */
-    [class*="Card"], [class*="ListCard"], [class*="EntryCard"]{
       background:var(--jt-panel) !important;
       border:1px solid var(--jt-line) !important;
       border-radius:16px !important;
-      box-shadow:0 10px 30px rgba(0,0,0,.28) !important;
+      box-shadow:0 8px 24px rgba(120,90,20,.07) !important;
+      padding:10px !important;
+    }
+    [class*="Sidebar"] a, aside a{
+      color:var(--jt-muted) !important; border-radius:10px !important;
+      font-weight:600 !important; padding:10px 12px !important;
+    }
+    [class*="Sidebar"] a:hover, aside a:hover{
+      color:var(--jt-text) !important; background:var(--jt-amber-soft) !important;
+    }
+    [class*="Sidebar"] a[class*="active"],[class*="Sidebar"] [aria-current="page"],
+    aside a[class*="active"]{
+      color:#171512 !important; background:var(--jt-amber) !important; font-weight:800 !important;
+    }
+    /* ---------- Main area & headings ---------- */
+    main{ color:var(--jt-text) !important; }
+    main h1,main h2,main h3{ color:var(--jt-text) !important; letter-spacing:.2px; }
+    /* ---------- Entry list cards ---------- */
+    [class*="Card"],[class*="ListCard"],[class*="EntryCard"]{
+      background:var(--jt-panel) !important;
+      border:1px solid var(--jt-line) !important;
+      border-radius:16px !important;
+      box-shadow:0 8px 24px rgba(120,90,20,.07) !important;
       color:var(--jt-text) !important;
     }
-    [class*="Card"]:hover{ border-color:var(--jt-amber-dark) !important; }
-    /* Headings & body text inside main area */
-    main h1, main h2, main h3{ color:var(--jt-text) !important; letter-spacing:.2px; }
-    main{ color:var(--jt-text); }
-    /* Inputs */
-    input, textarea, select{
-      background:var(--jt-panel2) !important;
+    [class*="Card"]:hover{ border-color:var(--jt-amber) !important;
+      box-shadow:0 12px 30px rgba(245,166,35,.18) !important; }
+    /* ---------- Editor form: each field = clean card ---------- */
+    [class*="ControlContainer"],[class*="FieldContainer"]{
+      background:var(--jt-panel) !important;
+      border:1px solid var(--jt-line) !important;
+      border-radius:14px !important;
+      padding:16px 18px !important;
+      margin-bottom:16px !important;
+      box-shadow:0 4px 14px rgba(120,90,20,.05) !important;
+    }
+    /* Field labels: bold, clear, charcoal */
+    label,[class*="FieldLabel"],[class*="ControlLabel"]{
       color:var(--jt-text) !important;
+      font-weight:800 !important;
+      font-size:15px !important;
+      letter-spacing:.1px;
+      margin-bottom:8px !important;
+      display:block;
+    }
+    /* Hint / guide text under fields: visible, warm box */
+    [class*="ControlHint"],[class*="FieldHint"],[class*="Hint"]{
+      color:#8a6d2f !important;
+      background:var(--jt-amber-soft) !important;
+      border:1px dashed var(--jt-line2) !important;
+      border-radius:10px !important;
+      padding:8px 12px !important;
+      font-size:13.5px !important;
+      line-height:1.55 !important;
+      margin-top:10px !important;
+    }
+    /* Inputs */
+    input,textarea,select{
+      background:#fffdf8 !important;
+      color:var(--jt-text) !important;
+      border:1.5px solid var(--jt-line2) !important;
+      border-radius:10px !important;
+      padding:11px 13px !important;
+      font-size:15px !important;
+    }
+    input:focus,textarea:focus,select:focus{
+      border-color:var(--jt-amber) !important;
+      box-shadow:0 0 0 3px rgba(245,166,35,.28) !important;
+      outline:none !important; background:#fff !important;
+    }
+    input::placeholder,textarea::placeholder{ color:#b3a888 !important; }
+    /* List & object widgets: nested cards with spacing */
+    [class*="ListControl"],[class*="ObjectControl"]{
+      background:transparent !important; border:none !important; box-shadow:none !important;
+    }
+    [class*="ListItem"],[class*="NestedObject"],[class*="ObjectWidget"]{
+      background:var(--jt-panel2) !important;
+      border:1px solid var(--jt-line) !important;
+      border-radius:14px !important;
+      padding:14px 16px !important;
+      margin-bottom:14px !important;
+    }
+    [class*="ListItemTopBar"],[class*="NestedObjectLabel"],[class*="TopBar"]{
+      background:var(--jt-amber-soft) !important;
+      border-radius:10px !important;
+      color:var(--jt-text) !important;
+      font-weight:700 !important;
+      padding:8px 12px !important;
+    }
+    /* Markdown / rich text editor */
+    [class*="MarkdownControl"],[class*="RichText"],[data-slate-editor]{
+      background:#fffdf8 !important;
+      border:1.5px solid var(--jt-line2) !important;
+      border-radius:12px !important;
+      color:var(--jt-text) !important;
+      font-size:16px !important; line-height:1.7 !important;
+      padding:16px 18px !important;
+    }
+    [class*="MarkdownControl"] [class*="Toolbar"],[class*="EditorControlBar"]{
+      background:var(--jt-amber-soft) !important;
       border:1px solid var(--jt-line) !important;
       border-radius:10px !important;
+      margin-bottom:10px !important;
     }
-    input:focus, textarea:focus, select:focus{
-      border-color:var(--jt-amber) !important;
-      box-shadow:0 0 0 3px rgba(245,166,35,.25) !important;
-      outline:none !important;
-    }
-    label{ color:var(--jt-muted) !important; }
-    /* Buttons: amber primary feel */
-    button{ border-radius:10px !important; }
-    [class*="PublishButton"], [class*="LoginButton"], button[type="submit"]{
+    /* Buttons */
+    button{ border-radius:10px !important; font-weight:700 !important; }
+    [class*="PublishButton"],[class*="LoginButton"],button[type="submit"]{
       background:var(--jt-amber) !important;
-      color:#171512 !important;
-      font-weight:700 !important;
+      color:#171512 !important; font-weight:800 !important;
       border:none !important;
-      box-shadow:0 8px 20px rgba(245,166,35,.28) !important;
+      box-shadow:0 8px 20px rgba(245,166,35,.35) !important;
+      padding:11px 22px !important;
     }
-    [class*="PublishButton"]:hover, [class*="LoginButton"]:hover, button[type="submit"]:hover{
+    [class*="PublishButton"]:hover,[class*="LoginButton"]:hover,button[type="submit"]:hover{
       background:#ffb63e !important;
     }
-    a{ color:var(--jt-amber); }
-    /* Login screen card */
-    [class*="AuthenticationPage"], [class*="LoginPage"]{
-      background:transparent !important;
+    [class*="AddButton"],[class*="addButton"]{
+      background:var(--jt-amber-soft) !important;
+      color:var(--jt-amber-dark) !important;
+      border:1.5px dashed var(--jt-amber) !important;
+      padding:10px 18px !important;
     }
-    [class*="AuthenticationPage"] > div, [class*="LoginPage"] > div{
+    a{ color:var(--jt-amber-dark); }
+    /* Dropdowns / popups / menus */
+    [class*="Dropdown"],[class*="Menu"],[role="menu"],[role="listbox"]{
+      background:#fff !important; color:var(--jt-text) !important;
+      border:1px solid var(--jt-line) !important; border-radius:12px !important;
+      box-shadow:0 16px 40px rgba(120,90,20,.16) !important;
+    }
+    /* Login screen */
+    [class*="AuthenticationPage"],[class*="LoginPage"]{ background:transparent !important; }
+    [class*="AuthenticationPage"] > div,[class*="LoginPage"] > div{
       background:var(--jt-panel) !important;
       border:1px solid var(--jt-line) !important;
       border-radius:20px !important;
-      box-shadow:0 24px 60px rgba(0,0,0,.45) !important;
-      padding:36px 32px !important;
+      box-shadow:0 24px 60px rgba(120,90,20,.16) !important;
+      padding:36px 32px !important; color:var(--jt-text) !important;
     }
     /* Scrollbars */
     ::-webkit-scrollbar{ width:10px; height:10px; }
-    ::-webkit-scrollbar-thumb{ background:#4a4234; border-radius:8px; }
+    ::-webkit-scrollbar-thumb{ background:#dcc9a3; border-radius:8px; }
     ::-webkit-scrollbar-track{ background:transparent; }
   </style>
 </head>
