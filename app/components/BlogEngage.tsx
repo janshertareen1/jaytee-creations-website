@@ -92,13 +92,13 @@ export function LikeComments({ slug }: { slug: string }) {
   const [replyError, setReplyError] = useState("");
 
   useEffect(() => {
-    try { setLiked(localStorage.getItem(`jt-like-${slug}`) === "1"); } catch { /* private mode */ }
     let dead = false;
     fetch(`${API}?slug=${encodeURIComponent(slug)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d) => {
         if (dead) return;
         setLikes(typeof d.likes === "number" ? d.likes : 0);
+        setLiked(!!d.likedByMe); // server (IP-based) is the source of truth
         setComments(Array.isArray(d.comments) ? d.comments : []);
         setState("ready");
       })
@@ -107,20 +107,21 @@ export function LikeComments({ slug }: { slug: string }) {
   }, [slug]);
 
   const toggleLike = async () => {
-    const next = !liked;
-    setLiked(next);
-    setLikes((n) => Math.max(0, (n ?? 0) + (next ? 1 : -1)));
-    try {
-      if (next) localStorage.setItem(`jt-like-${slug}`, "1");
-      else localStorage.removeItem(`jt-like-${slug}`);
-    } catch { /* private mode */ }
+    // IP-based toggle on the server: refresh/other browser on same
+    // connection cannot like twice. Optimistic UI, then server sync.
+    const prevLiked = liked, prevLikes = likes;
+    setLiked(!liked);
+    setLikes((n) => Math.max(0, (n ?? 0) + (liked ? -1 : 1)));
     try {
       const r = await fetch(API, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "like", slug, delta: next ? 1 : -1 }),
+        body: JSON.stringify({ action: "like", slug }),
       });
-      if (r.ok) { const d = await r.json(); if (typeof d.likes === "number") setLikes(d.likes); }
-    } catch { /* keep optimistic count */ }
+      if (!r.ok) throw new Error(String(r.status));
+      const d = await r.json();
+      if (typeof d.likes === "number") setLikes(d.likes);
+      if (typeof d.likedByMe === "boolean") setLiked(d.likedByMe);
+    } catch { setLiked(prevLiked); setLikes(prevLikes); }
   };
 
   const submit = async (e: React.FormEvent) => {

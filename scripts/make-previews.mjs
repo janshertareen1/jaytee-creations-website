@@ -11,7 +11,7 @@
 //   1. copies tools/preview-all into app/ (preview-only route, all pages)
 //   2. next build
 //   3. inlines previews: home, service (documentary), work, about, contact,
-//      and preview-final-all-v13.html (all pages incl. blog, hash navigation)
+//      and preview-final-all-v14.html (all pages incl. blog, hash navigation)
 //   4. removes app/preview-all and rebuilds so out/ is the real site only
 import { execSync } from "node:child_process";
 import fs from "node:fs";
@@ -45,6 +45,12 @@ function inline(htmlRel, destName) {
   // React flight data also carries the stylesheet href (HL hint + hoisted
   // <link>); point those at an empty data URI — real CSS is inlined above.
   html = html.replace(/\/_next\/static\/css\/[A-Za-z0-9_-]+\.css/g, "data:text/css;base64,");
+  // local blog images -> data URIs so previews work offline
+  html = html.replace(/\/images\/blog\/[A-Za-z0-9_-]+\.png/g, (url) => {
+    const file = path.join(out, url.replace(/^\//, ""));
+    return fs.existsSync(file)
+      ? `data:image/png;base64,${fs.readFileSync(file).toString("base64")}` : url;
+  });
   const leftovers = html.match(/(?:src|href)="\/_next\/[^"]*"/g);
   if (leftovers) throw new Error(`${destName}: uninlined refs remain: ${leftovers.join(", ")}`);
   fs.writeFileSync(path.join(root, destName), html);
@@ -61,7 +67,7 @@ try {
   inline("work.html", "preview-final-work.html");
   inline("about.html", "preview-final-about.html");
   inline("contact.html", "preview-final-contact.html");
-  inline("preview-all.html", "preview-final-all-v13.html");
+  inline("preview-all.html", "preview-final-all-v14.html");
 } finally {
   fs.rmSync(path.join(root, "app/preview-all"), { recursive: true, force: true });
 }

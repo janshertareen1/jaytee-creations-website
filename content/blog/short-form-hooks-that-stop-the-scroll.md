@@ -2,7 +2,7 @@
 title: "Short-Form Hooks That Stop the Scroll: The First 3 Seconds, Fixed"
 date: 2026-12-15
 description: "Why most Reels, Shorts and TikToks die in the first three seconds — and the hook structure, captions and pacing that keep thumbs off the screen."
-cover: "https://i.ytimg.com/vi/MjrwGy01A-A/hqdefault.jpg"
+cover: "/images/blog/short-form-hooks-cover.png"
 tags: "short-form, hooks, Reels, Shorts, TikTok"
 seoTitle: "Short-Form Video Hooks That Stop the Scroll | JayTee Creations"
 seoDescription: "Fix the first 3 seconds of your Reels, Shorts and TikToks: hook structure, animated captions, pacing and sound design that hold attention."
@@ -10,7 +10,7 @@ draft: false
 ---
 A short lives or dies in the first three seconds. Not the idea, not the camera, not the niche — the opening. Here is what actually happens in those three seconds, and how a hook-first edit fixes it.
 
-![Short-form reel edit by JayTee Creations](https://i.ytimg.com/vi/Nx7I6Dmk9BE/hqdefault.jpg)
+![Retention curve showing a strong hook holding viewers](/images/blog/short-form-hooks-inner.png)
 
 ## Why viewers swipe
 

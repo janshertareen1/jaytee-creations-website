@@ -991,3 +991,20 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
 .reply-form{display:grid;gap:10px;margin-left:52px;background:#fffaf0;border:1.5px dashed rgba(122,84,40,.45);
   border-radius:14px;padding:14px}
 @media(max-width:720px){.comment-reply,.reply-form{margin-left:24px}}
+
+/* ===== Dec 16 fix: cream/paper panels keep dark text in BOTH themes =====
+   Paper cards (.svc/.panel/.work/.testi/.tool-card/.float-panel/.modal-box)
+   stay cream at night, so anything inside them must use the paper palette,
+   never --ink/--muted/--title-color (near-white in dark) or color:inherit
+   from the page body. Blog card titles/tags vanished in dark mode because
+   .blog-card{color:inherit} overrode .svc's paper ink. */
+.blog-card{color:var(--paper-ink)}
+.blog-card h3,.blog-card .svc-foot>span{color:#2a1c10}
+.svc:not(.svc-cta) h3,.svc:not(.svc-cta) .svc-foot,.work h3,.work-btn{color:#2a1c10}
+.svc:not(.svc-cta) p{color:#5c4630}
+.svc .svc-tag,.work-meta p,.testi footer,.tool-card span{color:#8a715a}
+.panel h1,.panel h2,.panel h3,.panel h4,.panel label,.panel .fine,
+.modal-box h1,.modal-box h2,.modal-box h3,.modal-box .fine,
+.testi p,.float-panel,.float-panel b,.tool-card b,.calc-out b,
+.invoice,.invoice .inv-total,.total-row,.pkg,.hook-opt.on{color:#2a1c10}
+.panel .mono-label,.modal-box .mono-label{color:#c24e02}

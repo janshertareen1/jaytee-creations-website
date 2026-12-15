@@ -1,15 +1,17 @@
 // JayTee Creations — blog likes + name-only comments (no login).
 // Storage: Netlify Blobs (auto-available on Netlify, no setup or keys).
-// One blob per post slug: { likes, comments: [{id,name,text,ts,parentId?}] }
+// One blob per post slug: { likeIps: [sha256 hashes], comments: [...] }
+// Likes are IP-based: one like per IP, toggle to unlike, count = list size.
 // Replies are comments with parentId (one level only).
 // Admin actions (list-all, delete) need header x-admin-key matching
 // Netlify env COMMENTS_ADMIN_KEY (set by Jansher, never in code).
 //
-//   GET  /.netlify/functions/blog?slug=<slug>   -> { likes, comments }
-//   POST { action:"like", slug, delta: 1|-1 }   -> { likes }
+//   GET  /.netlify/functions/blog?slug=<slug>   -> { likes, likedByMe, comments }
+//   POST { action:"like", slug }  (toggles by visitor IP) -> { likes, likedByMe }
 //   POST { action:"comment", slug, name, text, website:"" } -> { comment }
 //        ("website" is a honeypot field — real visitors never fill it)
 import { getStore } from "@netlify/blobs";
+import { createHash } from "node:crypto";
 
 const json = (status, obj) =>
   new Response(JSON.stringify(obj), {
@@ -27,11 +29,23 @@ const linkCount = (s) => (s.match(/https?:\/\/|www\./gi) || []).length;
 
 async function load(store, slug) {
   const data = await store.get(slug, { type: "json" }).catch(() => null);
-  if (!data || typeof data !== "object") return { likes: 0, comments: [] };
+  if (!data || typeof data !== "object") return { likeIps: [], comments: [] };
   return {
-    likes: Math.max(0, Math.floor(Number(data.likes) || 0)),
+    // Old blobs stored a plain count that could be inflated by refreshes;
+    // it is dropped on migration — counting restarts from real IP likes.
+    likeIps: Array.isArray(data.likeIps) ? data.likeIps.filter((h) => typeof h === "string") : [],
     comments: Array.isArray(data.comments) ? data.comments : [],
   };
+}
+
+// Hashed visitor IP (never stored raw). Salt via env LIKE_IP_SALT if set.
+function ipHash(req) {
+  const ip = (req.headers.get("x-nf-client-connection-ip") ||
+    req.headers.get("cf-connecting-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0] || "").trim();
+  if (!ip) return "";
+  const salt = process.env.LIKE_IP_SALT || "jaytee-blog-like-v1";
+  return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
 }
 
 export default async (req) => {
@@ -41,7 +55,8 @@ export default async (req) => {
     const slug = new URL(req.url).searchParams.get("slug") || "";
     if (!SLUG_RE.test(slug)) return json(400, { error: "Bad slug." });
     const data = await load(store, slug);
-    return json(200, { likes: data.likes, comments: data.comments.slice(0, 100) });
+    const me = ipHash(req);
+    return json(200, { likes: data.likeIps.length, likedByMe: !!me && data.likeIps.includes(me), comments: data.comments.slice(0, 100) });
   }
 
   if (req.method !== "POST") return json(405, { error: "Method not allowed." });
@@ -63,7 +78,7 @@ export default async (req) => {
       for (const b of blobs) {
         if (!SLUG_RE.test(b.key)) continue;
         const d = await load(store, b.key);
-        posts.push({ slug: b.key, likes: d.likes, comments: d.comments });
+        posts.push({ slug: b.key, likes: d.likeIps.length, comments: d.comments });
       }
       posts.sort((a, b) => b.comments.length - a.comments.length);
       return json(200, { posts });
@@ -86,10 +101,12 @@ export default async (req) => {
   const data = await load(store, slug);
 
   if (body.action === "like") {
-    const delta = body.delta === -1 ? -1 : 1;
-    data.likes = Math.max(0, data.likes + delta);
+    const me = ipHash(req);
+    if (!me) return json(400, { error: "Could not identify your connection for the like." });
+    const i = data.likeIps.indexOf(me);
+    if (i >= 0) data.likeIps.splice(i, 1); else data.likeIps.push(me);
     await store.setJSON(slug, data);
-    return json(200, { likes: data.likes });
+    return json(200, { likes: data.likeIps.length, likedByMe: i < 0 });
   }
 
   if (body.action === "comment") {
