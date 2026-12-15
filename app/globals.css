@@ -873,7 +873,7 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
   gap:14px;padding:10px 18px 10px 20px;overflow:visible}
 .hdr .logo{justify-self:start}
 .hdr nav{justify-self:center;margin-inline:0}
-.hdr-actions{display:flex;align-items:center;gap:10px;justify-self:end;min-width:0}
+.hdr-actions{display:flex;align-items:center;gap:12px;justify-self:end;min-width:0}
 .hdr-actions .theme-btn{flex:none;margin-left:0}
 .hdr-actions .hdr-order{flex:none;white-space:nowrap}
 .hdr-actions .burger{flex:none;margin-left:0}
@@ -884,8 +884,11 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
   transition:max-width .45s cubic-bezier(.2,.9,.3,1),opacity .3s ease,
     transform .45s cubic-bezier(.2,.9,.3,1),margin .45s cubic-bezier(.2,.9,.3,1),
     padding .45s cubic-bezier(.2,.9,.3,1)}
+/* Collapsed margins (-6px each) cancel exactly half the two 12px flex gaps,
+   leaving a steady 12px between toggle and Order Now after transition
+   (the old -12px margins ate both gaps and made them stick together). */
 .hdr-scrolled .hdr-book{max-width:0;opacity:0;transform:translateY(-6px) scale(.96);
-  margin-left:-12px;margin-right:-12px;padding-left:0;padding-right:0;pointer-events:none}
+  margin-left:-6px;margin-right:-6px;padding-left:0;padding-right:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){
   .hdr-book{transition:none}
   .hdr-scrolled .hdr-book{transform:none}
