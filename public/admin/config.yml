@@ -16,48 +16,65 @@ media_folder: "public/uploads"
 public_folder: "/uploads"
 site_url: https://jayteecreations.com
 display_url: https://jayteecreations.com
-logo_url: ""
+logo_url: "/admin/logo.svg"
 
 collections:
   # ---------- Projects (Work page + homepage Selected Work) ----------
   - name: "projects"
-    label: "Projects"
+    label: "🎬 My Work Videos"
+    description: "Your portfolio videos. They show on the Work page, and the best ones can also show on the homepage."
     files:
       - name: "projects"
-        label: "All projects"
+        label: "All my work videos"
         file: "content/projects.json"
         fields:
-          - label: "Projects"
+          - label: "Videos list (add, remove or reorder)"
             name: "projects"
             widget: "list"
+            hint: "Each item below is one video. Use + to add a new video. Drag to change the order — first videos show first."
             summary: "{{title}} · {{category}}"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - label: "Category"
+              - label: "Video title"
+                name: "title"
+                widget: "string"
+                hint: "Name of this video. Example: Skincare Serum Ad"
+              - label: "Type of video (category)"
                 name: "category"
                 widget: "string"
-                hint: "Pick an existing one or type a NEW category name to create it. Existing: Advertisement, 3D Marketing, AI Content, Animation, Documentary, Faceless / Cashcow, Magnates Media, Motion Graphics, Shorts & Reels, Social Media, VFX, YouTube Video"
-              - { label: "Homepage category (optional, only if different)", name: "homeCategory", widget: "string", required: false }
-              - { label: "Client", name: "client", widget: "string" }
-              - label: "YouTube video ID"
+                hint: "Pick an existing one or type a NEW name to create it. Existing: Advertisement, 3D Marketing, AI Content, Animation, Documentary, Faceless / Cashcow, Magnates Media, Motion Graphics, Shorts & Reels, Social Media, VFX, YouTube Video"
+              - label: "Homepage type (only if different — usually leave empty)"
+                name: "homeCategory"
+                widget: "string"
+                required: false
+                hint: "Leave empty. Only fill this if the homepage should show a different type than the Work page."
+              - label: "Client name"
+                name: "client"
+                widget: "string"
+                hint: "Who was this video made for? Example: Skincare brand (US). If private, write: Private client"
+              - label: "YouTube video link code (ID)"
                 name: "youtubeId"
                 widget: "string"
                 required: false
-                hint: "Just the ID from the YouTube link, e.g. UXfFfMjTYuU from youtube.com/watch?v=UXfFfMjTYuU. Leave empty if no video yet."
-              - label: "Custom thumbnail (optional)"
+                hint: "Only the code part of the YouTube link. Example: in youtube.com/watch?v=UXfFfMjTYuU the code is UXfFfMjTYuU. Leave empty if the video is not on YouTube yet."
+              - label: "My own thumbnail picture (optional)"
                 name: "thumbnail"
                 widget: "image"
                 required: false
-                hint: "Upload your own thumbnail, or leave empty to use the YouTube thumbnail automatically."
-              - { label: "Show on homepage Selected Work", name: "featured", widget: "boolean", default: false }
-              - label: "Short description (shown in the video popup)"
+                hint: "Upload your own thumbnail, or leave empty — the YouTube thumbnail will be used automatically."
+              - label: "Show this video on the homepage (best work)"
+                name: "featured"
+                widget: "boolean"
+                default: false
+                hint: "Turn ON only for your best videos. They show in Selected Work on the homepage."
+              - label: "Short note about this video"
                 name: "description"
                 widget: "text"
-                hint: "1–2 sentences about the edit style/purpose."
+                hint: "1–2 simple sentences. This shows when a visitor clicks the video. Example: Fast cuts, captions and sound design made to stop the scroll."
 
   # ---------- Blog ----------
   - name: "blog"
-    label: "Blog posts"
+    label: "✍️ Blog Posts"
+    description: "Articles for Google search. Good posts bring free visitors to your website."
     folder: "content/blog"
     create: true
     slug: "{{slug}}"
@@ -65,142 +82,280 @@ collections:
     format: "frontmatter"
     summary: "{{title}} · {{date}}"
     fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - { label: "Short description (blog list + Google)", name: "description", widget: "text" }
-      - { label: "Cover image", name: "cover", widget: "image", required: false }
-      - { label: "Tags (comma separated)", name: "tags", widget: "string", required: false }
-      - { label: "SEO title (optional)", name: "seoTitle", widget: "string", required: false }
-      - { label: "SEO description (optional)", name: "seoDescription", widget: "text", required: false }
-      - { label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Post title"
+        name: "title"
+        widget: "string"
+        hint: "Clear title a client would search on Google. Example: How Much Does a Short-Form Video Editor Cost?"
+      - label: "Publish date"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        hint: "The date this post was published."
+      - label: "Short summary (2 lines)"
+        name: "description"
+        widget: "text"
+        hint: "2 simple lines about the post. This shows in the blog list and on Google."
+      - label: "Cover picture (optional)"
+        name: "cover"
+        widget: "image"
+        required: false
+        hint: "Main picture for this post. Leave empty if you have none."
+      - label: "Topic words (optional)"
+        name: "tags"
+        widget: "string"
+        required: false
+        hint: "Words separated by commas. Example: video editing, shorts, pricing"
+      - label: "Google title (optional — usually leave empty)"
+        name: "seoTitle"
+        widget: "string"
+        required: false
+        hint: "Leave empty and the post title is used on Google. Only fill if you want a different title on Google."
+      - label: "Google summary (optional — usually leave empty)"
+        name: "seoDescription"
+        widget: "text"
+        required: false
+        hint: "Leave empty and the short summary is used on Google."
+      - label: "Hide this post (draft)"
+        name: "draft"
+        widget: "boolean"
+        default: false
+        hint: "Turn ON to hide the post from the website while you are still writing it."
+      - label: "Write the post here"
+        name: "body"
+        widget: "markdown"
+        hint: "Write the full article here. Use headings to split it into parts — easy to read posts rank better on Google."
 
   # ---------- Prices & packages ----------
   - name: "pricing"
-    label: "Prices & packages"
+    label: "💲 Prices & Packages"
+    description: "Your services and prices. These show on the homepage, service pages and the order form."
     files:
       - name: "pricing"
-        label: "Services, prices, extras"
+        label: "Services, prices and extra charges"
         file: "content/pricing.json"
         fields:
-          - label: "Services"
+          - label: "My services"
             name: "services"
             widget: "list"
+            hint: "Each item is one service you sell. Changing a price here changes it everywhere on the website."
             summary: "{{name}}"
             fields:
-              - { label: "Service ID (do not change)", name: "id", widget: "string" }
-              - { label: "Name", name: "name", widget: "string" }
-              - { label: "Tag line", name: "tag", widget: "string" }
-              - { label: "Short blurb", name: "blurb", widget: "text" }
-              - { label: "Highlights", name: "includes", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
-              - label: "Prices (USD)"
+              - label: "Service code (do NOT change)"
+                name: "id"
+                widget: "string"
+                hint: "Internal code. Never change this — the order form uses it."
+              - label: "Service name"
+                name: "name"
+                widget: "string"
+                hint: "Example: Short-Form Video Editing"
+              - label: "One short line under the name"
+                name: "tag"
+                widget: "string"
+                hint: "Example: Reels, Shorts & TikToks that stop the scroll"
+              - label: "Short intro (2–3 lines)"
+                name: "blurb"
+                widget: "text"
+                hint: "Simple lines explaining what the client gets."
+              - label: "What is included (main points)"
+                name: "includes"
+                widget: "list"
+                hint: "One point per line. Example: Captions & subtitles"
+                field: { label: "Point", name: "item", widget: "string" }
+              - label: "Prices in US dollars ($)"
                 name: "prices"
                 widget: "object"
+                hint: "Write only the number, no $ sign. Example: 35"
                 fields:
-                  - { label: "Basic $", name: "Basic", widget: "number", value_type: "int" }
-                  - { label: "Standard $", name: "Standard", widget: "number", value_type: "int" }
-                  - { label: "Premium $", name: "Premium", widget: "number", value_type: "int" }
-              - label: "Packages"
+                  - { label: "Basic package price $", name: "Basic", widget: "number", value_type: "int" }
+                  - { label: "Standard package price $", name: "Standard", widget: "number", value_type: "int" }
+                  - { label: "Premium package price $", name: "Premium", widget: "number", value_type: "int" }
+              - label: "What each package includes"
                 name: "packages"
                 widget: "object"
+                hint: "Details shown inside each package box."
                 fields:
                   - &pkg
-                    label: "Basic package"
+                    label: "Basic package details"
                     name: "Basic"
                     widget: "object"
                     fields:
-                      - { label: "Duration included", name: "duration", widget: "string" }
-                      - { label: "Delivery time", name: "delivery", widget: "string" }
-                      - { label: "Revisions", name: "revisions", widget: "string" }
-                      - { label: "Includes", name: "includes", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+                      - label: "Video length included"
+                        name: "duration"
+                        widget: "string"
+                        hint: "Example: Up to 60 seconds"
+                      - label: "Delivery time"
+                        name: "delivery"
+                        widget: "string"
+                        hint: "Example: 2 days"
+                      - label: "Free changes (revisions)"
+                        name: "revisions"
+                        widget: "string"
+                        hint: "Example: 2 revisions"
+                      - label: "What is included"
+                        name: "includes"
+                        widget: "list"
+                        hint: "One point per line."
+                        field: { label: "Point", name: "item", widget: "string" }
                   - <<: *pkg
-                    label: "Standard package"
+                    label: "Standard package details"
                     name: "Standard"
                   - <<: *pkg
-                    label: "Premium package"
+                    label: "Premium package details"
                     name: "Premium"
-          - label: "Extras"
+          - label: "Extra charges (add-ons)"
             name: "extras"
             widget: "list"
+            hint: "Extra things a client can add in the order form, like a thumbnail or fast delivery."
             summary: "{{name}}"
             fields:
-              - { label: "Extra ID (do not change)", name: "id", widget: "string" }
-              - { label: "Name", name: "name", widget: "string" }
-              - { label: "Price $", name: "price", widget: "number", value_type: "int" }
-              - label: "Charged per"
+              - label: "Extra code (do NOT change)"
+                name: "id"
+                widget: "string"
+                hint: "Internal code. Never change this."
+              - label: "Extra name"
+                name: "name"
+                widget: "string"
+                hint: "Example: Thumbnail design"
+              - label: "Price $ (number only)"
+                name: "price"
+                widget: "number"
+                value_type: "int"
+                hint: "Example: 5 means $5. For fast delivery (percent), 25 means +25%."
+              - label: "How is it charged?"
                 name: "per"
                 widget: "select"
+                hint: "video = price for every video. order = one price for the whole order. percent = percentage added to the total."
                 options: ["video", "order", "percent"]
-          - label: "Bulk discounts"
+          - label: "Discount for many videos (bulk)"
             name: "bulkDiscounts"
             widget: "list"
+            hint: "Automatic discount when a client orders many videos together."
             summary: "{{minVideos}}+ videos"
             fields:
-              - { label: "Minimum videos", name: "minVideos", widget: "number", value_type: "int" }
-              - { label: "Discount (0.10 = 10% off)", name: "off", widget: "number", value_type: "float" }
+              - label: "Order at least this many videos"
+                name: "minVideos"
+                widget: "number"
+                value_type: "int"
+                hint: "Example: 5 means the discount starts at 5 videos."
+              - label: "Discount (write like this: 0.10 = 10% off)"
+                name: "off"
+                widget: "number"
+                value_type: "float"
+                hint: "0.10 = 10% off, 0.15 = 15% off. Do not write 10."
 
   # ---------- Testimonials & FAQ ----------
   - name: "content"
-    label: "Testimonials & FAQ"
+    label: "⭐ Client Reviews & Questions"
+    description: "What clients said about your work, and answers to common client questions."
     files:
       - name: "testimonials"
-        label: "Testimonials"
+        label: "Client reviews"
         file: "content/testimonials.json"
         fields:
-          - label: "Testimonials"
+          - label: "Reviews list"
             name: "testimonials"
             widget: "list"
+            hint: "Each item is one client review. Add your best Fiverr reviews here."
             summary: "{{role}}"
             fields:
-              - { label: "Quote", name: "quote", widget: "text" }
-              - { label: "Who said it (role / company)", name: "role", widget: "string" }
+              - label: "What the client said"
+                name: "quote"
+                widget: "text"
+                hint: "Copy the client's exact words. Example: Amazing editor, fast delivery and great communication."
+              - label: "Who said it"
+                name: "role"
+                widget: "string"
+                hint: "Example: YouTube creator, US — or the client's Fiverr name."
       - name: "faqs"
-        label: "FAQ"
+        label: "Common questions (FAQ)"
         file: "content/faqs.json"
         fields:
-          - label: "Homepage FAQ"
+          - label: "Questions on the homepage"
             name: "faqs"
             widget: "list"
+            hint: "Short list shown on the homepage. Keep the most important questions here."
             summary: "{{q}}"
             fields: &faqFields
-              - { label: "Question", name: "q", widget: "string" }
-              - { label: "Answer", name: "a", widget: "text" }
-          - label: "FAQ page (full list)"
+              - label: "Question"
+                name: "q"
+                widget: "string"
+                hint: "Example: How do I send my footage?"
+              - label: "Answer (simple and short)"
+                name: "a"
+                widget: "text"
+                hint: "2–3 simple lines. Write like you are talking to a client."
+          - label: "All questions (FAQ page)"
             name: "expandedFaqs"
             widget: "list"
+            hint: "Full list shown on the FAQ page."
             summary: "{{q}}"
             fields: *faqFields
 
   # ---------- Site settings ----------
   - name: "settings"
-    label: "Site settings"
+    label: "⚙️ Website Settings"
+    description: "Your email, WhatsApp, social links and numbers shown on the website."
     files:
       - name: "settings"
-        label: "Email, WhatsApp, socials, stats"
+        label: "Email, WhatsApp, social links, numbers"
         file: "content/settings.json"
         fields:
-          - { label: "Brand name", name: "name", widget: "string" }
-          - { label: "Your name", name: "person", widget: "string" }
-          - { label: "Role line", name: "role", widget: "string" }
-          - { label: "Contact email", name: "email", widget: "string" }
-          - { label: "Site domain (https://…)", name: "domain", widget: "string" }
+          - label: "Brand name"
+            name: "name"
+            widget: "string"
+            hint: "Example: JayTee Creations"
+          - label: "Your name"
+            name: "person"
+            widget: "string"
+            hint: "Example: Jansher Tareen"
+          - label: "Your job line"
+            name: "role"
+            widget: "string"
+            hint: "Example: Video Editor — 9 years of experience"
+          - label: "Contact email (clients write here)"
+            name: "email"
+            widget: "string"
+            hint: "Example: businessjaytee.co@gmail.com"
+          - label: "Website address (do NOT change without asking)"
+            name: "domain"
+            widget: "string"
+            hint: "Full address starting with https:// — Google uses this. Change only when the domain changes."
           - label: "WhatsApp number"
             name: "whatsapp"
             widget: "string"
             required: false
-            hint: "International format, digits only, e.g. 923001234567. Empty = no WhatsApp button."
-          - label: "Stats (homepage + about)"
+            hint: "Country code + number, digits only, no + sign. Example: 923111786067. Empty = no WhatsApp button."
+          - label: "Your numbers (homepage + about page)"
             name: "stats"
             widget: "list"
+            hint: "Example: value 9+ with label Years of experience."
             summary: "{{value}} {{label}}"
             fields:
-              - { label: "Value", name: "value", widget: "string" }
-              - { label: "Label", name: "label", widget: "string" }
-          - label: "Social links"
+              - label: "Number"
+                name: "value"
+                widget: "string"
+                hint: "Example: 9+ or 500+"
+              - label: "What the number means"
+                name: "label"
+                widget: "string"
+                hint: "Example: Years of experience"
+          - label: "Social media links"
             name: "socials"
             widget: "list"
+            hint: "Links shown in the footer. Example: Instagram, YouTube, Facebook."
             summary: "{{name}}"
             fields:
-              - { label: "Name", name: "name", widget: "string" }
-              - { label: "Handle shown", name: "handle", widget: "string" }
-              - { label: "URL", name: "url", widget: "string" }
+              - label: "Platform name"
+                name: "name"
+                widget: "string"
+                hint: "Example: Instagram"
+              - label: "Username shown"
+                name: "handle"
+                widget: "string"
+                hint: "Example: @jaytee_creations1"
+              - label: "Full link"
+                name: "url"
+                widget: "string"
+                hint: "Example: https://instagram.com/jaytee_creations1"

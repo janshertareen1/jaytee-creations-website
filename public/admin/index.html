@@ -5,11 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>JayTee Creations — Admin</title>
+  <link rel="icon" href="/admin/logo.svg" />
+  <style>
+    /* JayTee Creations admin theme — charcoal + amber.
+       Cosmetic only: targets Decap CMS UI containers by their stable
+       component-name class fragments. No behaviour is changed. */
+    :root{
+      --jt-bg:#14120f; --jt-panel:#1e1b16; --jt-panel2:#26221b;
+      --jt-line:#3a342a; --jt-text:#f4efe6; --jt-muted:#b8ae9c;
+      --jt-amber:#f5a623; --jt-amber-dark:#c97f0a;
+    }
+    body{
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(245,166,35,.14), transparent 60%),
+        radial-gradient(700px 500px at -10% 110%, rgba(245,166,35,.08), transparent 60%),
+        var(--jt-bg) !important;
+      color:var(--jt-text);
+      font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    }
+    /* Top header bar */
+    [class*="AppHeader"]{
+      background:rgba(20,18,15,.92) !important;
+      border-bottom:1px solid var(--jt-line) !important;
+      box-shadow:0 6px 24px rgba(0,0,0,.35) !important;
+      backdrop-filter:blur(8px);
+    }
+    [class*="AppHeader"] a, [class*="AppHeader"] button{ color:var(--jt-text) !important; }
+    /* Sidebar / collection list */
+    [class*="Sidebar"], aside{
+      background:var(--jt-panel) !important;
+      border-right:1px solid var(--jt-line) !important;
+      border-radius:16px;
+    }
+    [class*="Sidebar"] a{ color:var(--jt-muted) !important; border-radius:10px; }
+    [class*="Sidebar"] a:hover{ color:var(--jt-text) !important; background:var(--jt-panel2) !important; }
+    [class*="Sidebar"] a[class*="active"], [class*="Sidebar"] [aria-current="page"]{
+      color:#171512 !important; background:var(--jt-amber) !important; font-weight:700;
+    }
+    /* Cards / entry list */
+    [class*="Card"], [class*="ListCard"], [class*="EntryCard"]{
+      background:var(--jt-panel) !important;
+      border:1px solid var(--jt-line) !important;
+      border-radius:16px !important;
+      box-shadow:0 10px 30px rgba(0,0,0,.28) !important;
+      color:var(--jt-text) !important;
+    }
+    [class*="Card"]:hover{ border-color:var(--jt-amber-dark) !important; }
+    /* Headings & body text inside main area */
+    main h1, main h2, main h3{ color:var(--jt-text) !important; letter-spacing:.2px; }
+    main{ color:var(--jt-text); }
+    /* Inputs */
+    input, textarea, select{
+      background:var(--jt-panel2) !important;
+      color:var(--jt-text) !important;
+      border:1px solid var(--jt-line) !important;
+      border-radius:10px !important;
+    }
+    input:focus, textarea:focus, select:focus{
+      border-color:var(--jt-amber) !important;
+      box-shadow:0 0 0 3px rgba(245,166,35,.25) !important;
+      outline:none !important;
+    }
+    label{ color:var(--jt-muted) !important; }
+    /* Buttons: amber primary feel */
+    button{ border-radius:10px !important; }
+    [class*="PublishButton"], [class*="LoginButton"], button[type="submit"]{
+      background:var(--jt-amber) !important;
+      color:#171512 !important;
+      font-weight:700 !important;
+      border:none !important;
+      box-shadow:0 8px 20px rgba(245,166,35,.28) !important;
+    }
+    [class*="PublishButton"]:hover, [class*="LoginButton"]:hover, button[type="submit"]:hover{
+      background:#ffb63e !important;
+    }
+    a{ color:var(--jt-amber); }
+    /* Login screen card */
+    [class*="AuthenticationPage"], [class*="LoginPage"]{
+      background:transparent !important;
+    }
+    [class*="AuthenticationPage"] > div, [class*="LoginPage"] > div{
+      background:var(--jt-panel) !important;
+      border:1px solid var(--jt-line) !important;
+      border-radius:20px !important;
+      box-shadow:0 24px 60px rgba(0,0,0,.45) !important;
+      padding:36px 32px !important;
+    }
+    /* Scrollbars */
+    ::-webkit-scrollbar{ width:10px; height:10px; }
+    ::-webkit-scrollbar-thumb{ background:#4a4234; border-radius:8px; }
+    ::-webkit-scrollbar-track{ background:transparent; }
+  </style>
 </head>
 <body>
   <!-- Decap CMS admin panel. Works only on the LIVE site after deploy:
-       set the GitHub repo in config.yml and connect OAuth (see README).
-       It does not function inside the single-file preview. -->
+       GitHub OAuth is connected via Netlify (see README).
+       Visual theme above is cosmetic only. -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // Preview-pane typography to roughly match the live site.
+    if (window.CMS && CMS.registerPreviewStyle) {
+      CMS.registerPreviewStyle(
+        "body{font-family:'Segoe UI',system-ui,sans-serif;background:#faf6ee;color:#1c1913;padding:28px;line-height:1.65}" +
+        "h1,h2,h3{color:#171512;line-height:1.2}" +
+        "a{color:#c97f0a}img{max-width:100%;border-radius:14px}",
+        { raw: true }
+      );
+    }
+  </script>
 </body>
 </html>
