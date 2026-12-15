@@ -641,7 +641,20 @@ export default function Home() {
               <label><input type="checkbox" checked={source} onChange={(e) => { setSource(e.target.checked); touch(); }} /> Source / project files <b>+$15</b></label>
             </div>
             <p className="fine">Est. delivery: <b>{oPkgInfo.delivery}</b>{rush ? " · rush moves you to the front of the queue" : ""}. Exact deadline confirmed on your invoice.</p>
-            <p className="mono-label" style={{marginTop:26}}>2 · YOUR DETAILS</p>
+          </div>
+
+          <div className="panel rv">
+            <p className="mono-label">2 · INVOICE DETAIL</p>
+            <div className="summary">
+              <div><span>{oSvc.name} · {oPkgInfo.duration} × {qty}</span><b>{money(editingSubtotal)}</b></div>
+              {bulkAmt > 0 && <div className="save"><span>Bulk discount −{bulkOff * 100}% (you save)</span><b>−{money(bulkAmt)}</b></div>}
+              {thumbAmt > 0 && <div><span>Thumbnails × {qty}</span><b>{money(thumbAmt)}</b></div>}
+              {sourceAmt > 0 && <div><span>Source / project files</span><b>{money(sourceAmt)}</b></div>}
+              {rushAmt > 0 && <div><span>Rush delivery +25%</span><b>{money(rushAmt)}</b></div>}
+              <div className="sum-total"><span>TOTAL</span><b>{money(total)}</b></div>
+              <div><span>Advance to start (50%)</span><b>{money(total / 2)}</b></div>
+            </div>
+            <p className="mono-label" style={{marginTop:24}}>3 · YOUR DETAILS</p>
             <div className="client-fields">
               <label>Your name *<input value={client.name} onChange={(e) => setClient({ ...client, name: e.target.value })} placeholder="Full name" autoComplete="name" /></label>
               <label>Email *<input type="email" value={client.email} onChange={(e) => setClient({ ...client, email: e.target.value })} placeholder="you@example.com" autoComplete="email" /></label>
@@ -652,20 +665,7 @@ export default function Home() {
               <label className="wide">Note<textarea rows={3} value={client.note} onChange={(e) => setClient({ ...client, note: e.target.value })} placeholder="Style references, script, anything we should know" /></label>
               <input className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" value={client.website} onChange={(e) => setClient({ ...client, website: e.target.value })} />
             </div>
-          </div>
-
-          <div className="panel rv">
-            <p className="mono-label">3 · INVOICE DETAIL</p>
-            <div className="summary">
-              <div><span>{oSvc.name} · {oPkgInfo.duration} × {qty}</span><b>{money(editingSubtotal)}</b></div>
-              {bulkAmt > 0 && <div className="save"><span>Bulk discount −{bulkOff * 100}% (you save)</span><b>−{money(bulkAmt)}</b></div>}
-              {thumbAmt > 0 && <div><span>Thumbnails × {qty}</span><b>{money(thumbAmt)}</b></div>}
-              {sourceAmt > 0 && <div><span>Source / project files</span><b>{money(sourceAmt)}</b></div>}
-              {rushAmt > 0 && <div><span>Rush delivery +25%</span><b>{money(rushAmt)}</b></div>}
-              <div className="sum-total"><span>TOTAL</span><b>{money(total)}</b></div>
-              <div><span>Advance to start (50%)</span><b>{money(total / 2)}</b></div>
-            </div>
-            <button className="btn btn-amber big full" onClick={placeOrder} disabled={orderState === "sending"}>
+            <button className="btn btn-amber big full" style={{marginTop:14}} onClick={placeOrder} disabled={orderState === "sending"}>
               {orderState === "sending" ? "Placing order…" : "Place Order"}</button>
             {orderState === "error" && <p className="order-error">{orderMsg}</p>}
             {orderState === "done" && invoiceNo && (
