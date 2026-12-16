@@ -14,6 +14,12 @@ export const metadata: Metadata = {
     url: siteConfig.domain,
     siteName: "JayTee Creations",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "JayTee Creations" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  icons: {
+    icon: [{ url: "/logo.svg", type: "image/svg+xml" }, { url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   robots: { index: true, follow: true },
 };

@@ -125,8 +125,10 @@ button{font-family:inherit;cursor:pointer}
   box-shadow:0 18px 44px var(--shadow)}
 .logo{display:flex;align-items:center;gap:11px;font-family:var(--head);font-size:1rem;line-height:1.05;flex:none}
 .logo small{display:block;font-family:var(--mono);font-weight:400;font-size:.58rem;letter-spacing:.16em;color:var(--accent)}
-.logo-mark{background:linear-gradient(140deg,var(--amber),var(--amber2));color:#231300;padding:8px 9px;border-radius:10px;
-  box-shadow:0 8px 20px rgba(255,138,0,.35);font-size:.95rem}
+.logo-mark-img{width:40px;height:40px;border-radius:11px;flex:none;
+  box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.foot-brand{display:inline-flex;align-items:center;gap:9px}
+.foot-brand img{border-radius:7px;flex:none}
 .hdr nav{display:flex;gap:4px;margin-inline:auto;font-weight:700;font-size:.9rem}
 .hdr nav a{padding:8px 13px;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
 .hdr nav a:hover{color:var(--ink);background:var(--wash)}

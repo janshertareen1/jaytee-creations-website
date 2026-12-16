@@ -95,7 +95,7 @@ export function Header() {
   return (
     <>
       <header className={"hdr" + (scrolled ? " hdr-scrolled" : "")}>
-        <a className="logo" href="/"><span className="logo-mark">JT</span><span>JayTee Creations<small>VIDEO EDITING STUDIO</small></span></a>
+        <a className="logo" href="/"><img className="logo-mark-img" src="/logo.svg" alt="JayTee Creations logo" width={40} height={40} /><span>JayTee Creations<small>VIDEO EDITING STUDIO</small></span></a>
         <nav>{NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav>
         <div className="hdr-actions">
           <ThemeToggle />
@@ -155,7 +155,7 @@ export function Footer() {
         </div>
       </nav>
       <div className="foot-bar">
-        <span>© 2026 {brand.name} · {brand.person}. All rights reserved.</span>
+        <span className="foot-brand"><img src="/logo.svg" alt="" width={26} height={26} />© 2026 {brand.name} · {brand.person}. All rights reserved.</span>
         <span><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a></span>
         <span>{brand.email}</span>
       </div>
