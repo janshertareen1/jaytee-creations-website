@@ -29,7 +29,11 @@ export function ToolsDropdown() {
       </button>
       <span className="nav-drop-menu" hidden={!open}>
         <span className="nav-drop-card">
-          <a href="/tools/bg-remover">BG Remover <small>Free AI background remover</small></a>
+          <a href="/tools/bg-remover">
+            <span className="nav-drop-ico" aria-hidden="true">✂</span>
+            <span className="nav-drop-text">BG Remover <small>Free AI background remover</small></span>
+            <span className="nav-drop-arrow" aria-hidden="true">→</span>
+          </a>
         </span>
       </span>
     </span>

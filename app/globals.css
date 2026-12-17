@@ -1010,11 +1010,13 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
 .invoice,.invoice .inv-total,.total-row,.pkg,.hook-opt.on{color:#2a1c10}
 .panel .mono-label,.modal-box .mono-label{color:#c24e02}
 
-/* ===== Tools dropdown + BG Remover (experiment, Dec 18, 2026; v2 fixes) ===== */
+/* ===== Tools dropdown + BG Remover (experiment, Dec 18, 2026; v3 polish) ===== */
 /* Hover bridge: the menu wrapper starts right at the button's bottom edge
-   (top:100%, no gap) and its 12px top padding is part of the hover area,
-   so the pointer can travel from Tools down into the card without the
-   menu closing. The visible card sits below that padding. */
+   (top:100%, no gap) and its 30px invisible top padding is part of the
+   hover area, so the pointer can travel from Tools down into the card
+   without the menu closing — while the visible card itself sits fully
+   below the header's bottom edge with clear spacing (v3: was overlapping
+   the header edge at 12px). */
 .nav-drop{position:relative;display:inline-flex}
 .nav-drop-btn{padding:8px 13px;border-radius:999px;color:var(--muted);font-weight:700;
   font-size:.9rem;background:transparent;border:0;transition:color .2s,background .2s}
@@ -1022,13 +1024,26 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
 .nav-drop-chev{display:inline-block;transition:transform .25s ease}
 .nav-drop.open .nav-drop-chev{transform:rotate(180deg)}
 .nav-drop-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);
-  z-index:70;padding-top:12px}
-.nav-drop-card{display:block;min-width:230px;padding:8px;border-radius:14px;
-  background:var(--menu-bg);border:2px solid var(--line);box-shadow:0 16px 38px var(--shadow)}
-.nav-drop-card a{display:block;padding:10px 12px;border-radius:9px;color:var(--ink);
-  font-weight:800;font-size:.95rem}
-.nav-drop-card a:hover{background:var(--wash)}
-.nav-drop-card a small{display:block;font-weight:600;font-size:.78rem;color:var(--muted);margin-top:2px}
+  z-index:70;padding-top:30px}
+.nav-drop-card{display:block;min-width:228px;padding:6px;border-radius:18px;
+  background:linear-gradient(160deg,var(--wash-soft),transparent 55%),var(--menu-bg);
+  border:1px solid var(--line-soft);
+  box-shadow:0 22px 48px var(--shadow),0 4px 14px var(--shadow),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.nav-drop-card a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;
+  color:var(--ink);font-weight:800;font-size:.86rem;line-height:1.25;letter-spacing:.01em;
+  transition:background .18s,transform .18s}
+.nav-drop-card a:hover{background:var(--wash);transform:translateX(2px)}
+.nav-drop-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;
+  font-size:15px;background:var(--amber);color:#231300;box-shadow:2.5px 2.5px 0 var(--bp-deep);
+  transform:rotate(-5deg);transition:transform .18s}
+.nav-drop-card a:hover .nav-drop-ico{transform:rotate(5deg) scale(1.06)}
+.nav-drop-text{flex:1;min-width:0}
+.nav-drop-card a small{display:block;font-weight:600;font-size:.71rem;color:var(--muted);
+  margin-top:1px;letter-spacing:.01em;white-space:nowrap}
+.nav-drop-arrow{flex:none;font-size:.82rem;font-weight:800;color:var(--accent);
+  opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+.nav-drop-card a:hover .nav-drop-arrow{opacity:1;transform:none}
 /* Mobile: Tools is a tap-to-expand row, collapsed by default */
 .mobile-tools-btn{display:flex;align-items:center;justify-content:space-between;width:100%;
   padding:11px 14px;border-radius:12px;background:transparent;border:0;text-align:left;
