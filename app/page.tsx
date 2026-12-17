@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { brand, services, projects, allProjects, testimonials, faqs, serviceSlugs, type PkgName } from "../src/data/site-data";
 import { VideoCard, VideoModal, type VideoItem } from "./components/widgets";
-import { WhatsAppFloat } from "./components/Shell";
+import { WhatsAppFloat, ToolsDropdown, ToolsMobileSection } from "./components/Shell";
 
 const money = (n: number) => "$" + (Number.isInteger(n) ? n.toLocaleString() : n.toFixed(2));
 
@@ -409,7 +409,7 @@ export default function Home() {
   };
 
   const navLinks: [string, string][] = [
-    ["#services", "Services"], ["/work", "Work"], ["/about", "About"], ["/blog", "Blog"], ["/contact", "Contact"],
+    ["#services", "Services"], ["/work", "Work"], ["/about", "About"], ["/blog", "Blog"],
   ];
 
   return (
@@ -424,7 +424,7 @@ export default function Home() {
       </div>
       <header className={"hdr" + (showFloat ? " hdr-scrolled" : "")}>
         <a className="logo" href="/"><img className="logo-mark-img" src="/logo.svg" alt="JayTee Creations logo" width={40} height={40} /><span>JayTee Creations<small>VIDEO EDITING STUDIO</small></span></a>
-        <nav>{navLinks.map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav>
+        <nav>{navLinks.map(([h, l]) => <a key={h} href={h}>{l}</a>)}<ToolsDropdown /><a href="/contact">Contact</a></nav>
         <div className="hdr-actions">
         <button className="theme-btn" onClick={toggleTheme}
           aria-label={theme === "dark" ? "Switch to day mode" : "Switch to night mode"}
@@ -443,6 +443,8 @@ export default function Home() {
       {menuOpen && (
         <nav className="mobile-menu">
           {navLinks.map(([h, l]) => <a key={h} href={h} onClick={() => setMenuOpen(false)}>{l}</a>)}
+          <ToolsMobileSection onNavigate={() => setMenuOpen(false)} />
+          <a href="/contact" onClick={() => setMenuOpen(false)}>Contact</a>
           <a href="/contact" onClick={() => setMenuOpen(false)}>Book a Call</a>
           <a className="menu-order" href="#order" onClick={() => setMenuOpen(false)}>Order Now →</a>
         </nav>

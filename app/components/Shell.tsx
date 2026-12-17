@@ -7,8 +7,32 @@ const NAV: [string, string][] = [
   ["/work", "Work"],
   ["/about", "About"],
   ["/blog", "Blog"],
-  ["/contact", "Contact"],
 ];
+
+/* Tools dropdown (experiment, Dec 18, 2026): expandable nav item.
+   Desktop: opens on hover and click. Mobile: section inside burger menu. */
+export function ToolsDropdown() {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className={"nav-drop" + (open ? " open" : "")}
+      onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button type="button" className="nav-drop-btn" aria-expanded={open} aria-haspopup="true"
+        onClick={() => setOpen(!open)}>Tools <span aria-hidden="true">▾</span></button>
+      <span className="nav-drop-menu" hidden={!open}>
+        <a href="/tools/bg-remover">BG Remover <small>Free AI background remover</small></a>
+      </span>
+    </span>
+  );
+}
+
+export function ToolsMobileSection({ onNavigate }: { onNavigate: () => void }) {
+  return (
+    <>
+      <span className="mobile-menu-label">Tools</span>
+      <a className="mobile-menu-sub" href="/tools/bg-remover" onClick={onNavigate}>BG Remover</a>
+    </>
+  );
+}
 
 /* Same rising dots + small theme shapes as the homepage (12 dots, 8 shapes,
    no circles) so every inner page feels alive too. */
@@ -96,7 +120,7 @@ export function Header() {
     <>
       <header className={"hdr" + (scrolled ? " hdr-scrolled" : "")}>
         <a className="logo" href="/"><img className="logo-mark-img" src="/logo.svg" alt="JayTee Creations logo" width={40} height={40} /><span>JayTee Creations<small>VIDEO EDITING STUDIO</small></span></a>
-        <nav>{NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav>
+        <nav>{NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}<ToolsDropdown /><a href="/contact">Contact</a></nav>
         <div className="hdr-actions">
           <ThemeToggle />
           <div className="hdr-book" aria-hidden={scrolled}>
@@ -109,6 +133,8 @@ export function Header() {
       {menuOpen && (
         <nav className="mobile-menu">
           {NAV.map(([h, l]) => <a key={h} href={h} onClick={() => setMenuOpen(false)}>{l}</a>)}
+          <ToolsMobileSection onNavigate={() => setMenuOpen(false)} />
+          <a href="/contact" onClick={() => setMenuOpen(false)}>Contact</a>
           <a href="/contact" onClick={() => setMenuOpen(false)}>Book a Call</a>
           <a className="menu-order" href="/#order" onClick={() => setMenuOpen(false)}>Order Now →</a>
         </nav>
