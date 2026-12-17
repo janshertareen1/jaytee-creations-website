@@ -137,12 +137,16 @@ export default function BgRemover() {
 
   return (
     <div className="bgr">
+      <div className="bgr-badges" aria-hidden="true">
+        <span>✦ Free</span><span>✦ Unlimited</span><span>✦ No sign-up</span><span>✦ Private — runs on your device</span>
+      </div>
       <div className="bgr-drop"
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); pick(e.dataTransfer.files?.[0]); }}
         role="button" tabIndex={0}
         onKeyDown={(e) => e.key === "Enter" && inputRef.current?.click()}>
+        <span className="bgr-icon" aria-hidden="true">✂</span>
         <b>{origUrl ? "Choose a different image" : "Drop your image here, or tap to choose"}</b>
         <span>JPG or PNG · free · unlimited · your photo never leaves your device</span>
         <input ref={inputRef} type="file" accept="image/*" hidden

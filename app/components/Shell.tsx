@@ -10,26 +10,43 @@ const NAV: [string, string][] = [
 ];
 
 /* Tools dropdown (experiment, Dec 18, 2026): expandable nav item.
-   Desktop: opens on hover and click. Mobile: section inside burger menu. */
+   Desktop: opens on hover (the menu wrapper carries a padding bridge so
+   the pointer can travel down into the menu without it closing) and a
+   click pins it open / click again closes. Mobile: tap-to-expand
+   section inside the burger menu, collapsed by default. */
 export function ToolsDropdown() {
-  const [open, setOpen] = useState(false);
+  // closed | hover (pointer inside) | pinned (click-opened) |
+  // suppressed (click-closed while pointer still inside; resets on leave)
+  const [mode, setMode] = useState<"closed" | "hover" | "pinned" | "suppressed">("closed");
+  const open = mode === "hover" || mode === "pinned";
   return (
     <span className={"nav-drop" + (open ? " open" : "")}
-      onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      onMouseEnter={() => { if (mode === "closed") setMode("hover"); }}
+      onMouseLeave={() => setMode("closed")}>
       <button type="button" className="nav-drop-btn" aria-expanded={open} aria-haspopup="true"
-        onClick={() => setOpen(!open)}>Tools <span aria-hidden="true">▾</span></button>
+        onClick={() => setMode(open ? "suppressed" : "pinned")}>
+        Tools <span className="nav-drop-chev" aria-hidden="true">▾</span>
+      </button>
       <span className="nav-drop-menu" hidden={!open}>
-        <a href="/tools/bg-remover">BG Remover <small>Free AI background remover</small></a>
+        <span className="nav-drop-card">
+          <a href="/tools/bg-remover">BG Remover <small>Free AI background remover</small></a>
+        </span>
       </span>
     </span>
   );
 }
 
 export function ToolsMobileSection({ onNavigate }: { onNavigate: () => void }) {
+  const [open, setOpen] = useState(false);
   return (
     <>
-      <span className="mobile-menu-label">Tools</span>
-      <a className="mobile-menu-sub" href="/tools/bg-remover" onClick={onNavigate}>BG Remover</a>
+      <button type="button" className={"mobile-tools-btn" + (open ? " open" : "")}
+        aria-expanded={open} onClick={() => setOpen(!open)}>
+        Tools <span className="mobile-tools-chev" aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <a className="mobile-menu-sub" href="/tools/bg-remover" onClick={onNavigate}>BG Remover</a>
+      )}
     </>
   );
 }
