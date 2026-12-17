@@ -1100,3 +1100,25 @@ body,.hdr,.mobile-menu,.sec,.foot,.stats,.hook-box,.faq,.monitor,.mon-bar,
   .bgr-previews{grid-template-columns:1fr}
   .bgr-drop{padding:30px 16px}
 }
+
+/* Voice Generator tool (Dec 18, 2026): reuses .bgr frosted box */
+.sub-note{margin:16px auto 0;max-width:640px;text-align:center;color:var(--muted);
+  font-weight:600;font-size:.88rem;line-height:1.55}
+.vg-label{display:block;font-family:var(--mono);font-size:.72rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.vg-text{width:100%;box-sizing:border-box;border:2px solid var(--line-soft);border-radius:16px;
+  background:var(--wash-soft);color:var(--ink);padding:16px;font:inherit;font-weight:600;
+  line-height:1.6;resize:vertical;outline:none;transition:border-color .2s}
+.vg-text:focus{border-color:var(--amber2)}
+.vg-count{margin:8px 2px 0;color:var(--muted);font-size:.82rem;font-weight:700}
+.vg-row{display:grid;grid-template-columns:1fr 220px;gap:18px;margin-top:20px;align-items:end}
+.vg-select{width:100%;box-sizing:border-box;border:2px solid var(--line-soft);border-radius:14px;
+  background:var(--wash-soft);color:var(--ink);padding:12px 14px;font:inherit;font-weight:700;outline:none}
+.vg-select:focus{border-color:var(--amber2)}
+.vg-speed input{width:100%;accent-color:var(--amber2);height:44px}
+.vg-player{margin-top:24px;display:grid;gap:8px;justify-items:center}
+.vg-player audio{width:100%;max-width:560px}
+.vg-player span{color:var(--muted);font-size:.85rem;font-weight:700}
+.vg-credits{margin:26px auto 0;max-width:640px;text-align:center;color:var(--muted);
+  font-size:.78rem;font-weight:600;line-height:1.55}
+@media(max-width:640px){.vg-row{grid-template-columns:1fr}}

@@ -34,6 +34,11 @@ export function ToolsDropdown() {
             <span className="nav-drop-text">BG Remover <small>Free AI background remover</small></span>
             <span className="nav-drop-arrow" aria-hidden="true">→</span>
           </a>
+          <a href="/tools/voice-generator">
+            <span className="nav-drop-ico" aria-hidden="true">🎙</span>
+            <span className="nav-drop-text">Voice Generator <small>Free AI text to speech</small></span>
+            <span className="nav-drop-arrow" aria-hidden="true">→</span>
+          </a>
         </span>
       </span>
     </span>
@@ -49,7 +54,10 @@ export function ToolsMobileSection({ onNavigate }: { onNavigate: () => void }) {
         Tools <span className="mobile-tools-chev" aria-hidden="true">▾</span>
       </button>
       {open && (
-        <a className="mobile-menu-sub" href="/tools/bg-remover" onClick={onNavigate}>BG Remover</a>
+        <>
+          <a className="mobile-menu-sub" href="/tools/bg-remover" onClick={onNavigate}>BG Remover</a>
+          <a className="mobile-menu-sub" href="/tools/voice-generator" onClick={onNavigate}>Voice Generator</a>
+        </>
       )}
     </>
   );
